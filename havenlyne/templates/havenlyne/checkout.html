@@ -1,0 +1,421 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Checkout - HAVENLYNE</title>
+    {% include "havenlyne/includes/theme_head.html" %}
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="{% static 'css/ch.css' %}" />
+    <link rel="stylesheet" href="{% static 'css/theme-ui.css' %}" />
+    <link rel="stylesheet" href="{% static 'css/global.css' %}" />
+  </head>
+  <body>
+    <div class="background-animation">
+      <div class="gradient-orb orb-1"></div>
+      <div class="gradient-orb orb-2"></div>
+      <div class="gradient-orb orb-3"></div>
+    </div>
+
+    {% include "havenlyne/includes/site_header.html" with active_page='collections' %}
+
+    <main class="checkout-page">
+      <section class="page-shell checkout-hero">
+        <div class="checkout-hero__panel">
+          <span class="eyebrow">Secure Checkout</span>
+          <h1 class="section-heading">Complete your HAVENLYNE order with the same calm, premium flow.</h1>
+          <p class="section-copy">Review your shipping details, payment method, and order summary in one centered layout that matches the About-page styling language.</p>
+        </div>
+      </section>
+
+      <div class="checkout-wrapper">
+        <div class="form-section">
+          <form method="POST" action="{% url 'checkout_html' %}" id="checkoutForm">
+            {% csrf_token %}
+            <input type="hidden" name="razorpay_order_id" id="razorpayOrderId">
+            <input type="hidden" name="razorpay_payment_id" id="razorpayPaymentId">
+            <input type="hidden" name="razorpay_signature" id="razorpaySignature">
+
+            <div class="form-card">
+              <h2>
+                <svg
+                  class="section-icon"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M16 12a4 4 0 10-8 0 4 4 0 008 0zm0 0v1.5a2.5 2.5 0 005 0V12a9 9 0 10-9 9m4.5-1.206a8.959 8.959 0 01-4.5 1.207"
+                  ></path>
+                </svg>
+                Contact Information
+              </h2>
+              <div class="input-group">
+                <input
+                  type="email"
+                  name="email"
+                  id="email"
+                  placeholder=" "
+                  value="{{ user.email }}"
+                  required
+                />
+                <label for="email">Email Address</label>
+              </div>
+            </div>
+
+            <div class="form-card">
+              <h2>
+                <svg
+                  class="section-icon"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
+                  ></path>
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+                  ></path>
+                </svg>
+                Shipping Address
+              </h2>
+              <div class="input-row">
+                <div class="input-group">
+                  <input
+                    type="text"
+                    name="first_name"
+                    id="firstName"
+                    placeholder=" "
+                    value="{{ user.first_name }}"
+                    required
+                  />
+                  <label for="firstName">First Name</label>
+                </div>
+                <div class="input-group">
+                  <input
+                    type="text"
+                    name="last_name"
+                    id="lastName"
+                    placeholder=" "
+                    value="{{ user.last_name }}"
+                    required
+                  />
+                  <label for="lastName">Last Name</label>
+                </div>
+              </div>
+              <div class="input-group">
+                <input
+                  type="text"
+                  name="address"
+                  id="address"
+                  placeholder=" "
+                  required
+                />
+                <label for="address">Street Address</label>
+              </div>
+              <div class="input-row">
+                <div class="input-group">
+                  <input
+                    type="text"
+                    name="city"
+                    id="city"
+                    placeholder=" "
+                    required
+                  />
+                  <label for="city">City</label>
+                </div>
+                <div class="input-group">
+                  <input
+                    type="text"
+                    name="zip_code"
+                    id="zipCode"
+                    placeholder=" "
+                    required
+                  />
+                  <label for="zipCode">ZIP Code</label>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-card">
+              <h2>
+                <svg
+                  class="section-icon"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"
+                  ></path>
+                </svg>
+                Payment Method
+              </h2>
+
+              <div class="payment-options">
+                <label class="payment-option" data-payment="upi">
+                  <input type="radio" name="payment_method" value="upi" />
+                  <div class="payment-option-content">
+                    <div class="payment-option-title">UPI</div>
+                    <div class="payment-option-subtitle">Pay via UPI ID</div>
+                  </div>
+                  <div class="payment-option-icon">📱</div>
+                </label>
+
+                <label class="payment-option" data-payment="netbanking">
+                  <input
+                    type="radio"
+                    name="payment_method"
+                    value="netbanking"
+                  />
+                  <div class="payment-option-content">
+                    <div class="payment-option-title">Net Banking</div>
+                    <div class="payment-option-subtitle">Pay via your bank</div>
+                  </div>
+                  <div class="payment-option-icon">🏦</div>
+                </label>
+
+                <label class="payment-option" data-payment="card">
+                  <input type="radio" name="payment_method" value="card" />
+                  <div class="payment-option-content">
+                    <div class="payment-option-title">Credit/Debit Card</div>
+                    <div class="payment-option-subtitle">
+                      Visa, Mastercard, Rupay
+                    </div>
+                  </div>
+                  <div class="payment-option-icon">💳</div>
+                </label>
+
+                <label class="payment-option" data-payment="cod">
+                  <input
+                    type="radio"
+                    name="payment_method"
+                    value="cod"
+                    checked
+                  />
+                  <div class="payment-option-content">
+                    <div class="payment-option-title">Cash on Delivery</div>
+                    <div class="payment-option-subtitle">
+                      Pay when you receive
+                    </div>
+                  </div>
+                  <div class="payment-option-icon">💰</div>
+                </label>
+              </div>
+
+              {% if not razorpay_enabled %}
+              <div class="cod-message" style="margin-top: 14px;">
+                <div>
+                  <strong>Online payment is currently unavailable.</strong><br />
+                  Complete checkout with Cash on Delivery, or add `RAZORPAY_KEY_ID` and `RAZORPAY_KEY_SECRET` to enable card, UPI, and net banking.
+                </div>
+              </div>
+              {% endif %}
+
+              <div class="payment-details" id="upi-details">
+                <div class="input-group">
+                  <input type="text" name="upi_id" id="upiId" placeholder=" " />
+                  <label for="upiId">UPI ID (e.g., name@upi)</label>
+                </div>
+              </div>
+
+              <div class="payment-details" id="netbanking-details">
+                <div class="input-group">
+                  <select name="bank" id="bankSelect">
+                    <option value="">Select Your Bank</option>
+                    <option value="sbi">State Bank of India</option>
+                    <option value="hdfc">HDFC Bank</option>
+                    <option value="icici">ICICI Bank</option>
+                    <option value="axis">Axis Bank</option>
+                    <option value="kotak">Kotak Mahindra Bank</option>
+                    <option value="pnb">Punjab National Bank</option>
+                    <option value="other">Other Banks</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="payment-details" id="card-details">
+                <div class="input-group">
+                  <input
+                    type="text"
+                    name="card_number"
+                    id="cardNumber"
+                    placeholder=" "
+                    maxlength="19"
+                  />
+                  <label for="cardNumber">Card Number</label>
+                </div>
+                <div class="input-group">
+                  <input
+                    type="text"
+                    name="card_name"
+                    id="cardName"
+                    placeholder=" "
+                  />
+                  <label for="cardName">Name on Card</label>
+                </div>
+                <div class="input-row">
+                  <div class="input-group">
+                    <input
+                      type="text"
+                      name="card_expiry"
+                      id="expiry"
+                      placeholder=" "
+                      maxlength="5"
+                    />
+                    <label for="expiry">Expiry (MM/YY)</label>
+                  </div>
+                  <div class="input-group">
+                    <input
+                      type="text"
+                      name="card_cvv"
+                      id="cvv"
+                      placeholder=" "
+                      maxlength="4"
+                    />
+                    <label for="cvv">CVV</label>
+                  </div>
+                </div>
+              </div>
+
+              <div class="payment-details active" id="cod-details">
+                <div class="cod-message">
+                  <svg
+                    class="cod-icon"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                    ></path>
+                  </svg>
+                  <div>
+                    <strong>Pay on Delivery</strong><br />
+                    You can pay in cash when your order arrives at your
+                    doorstep.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <div class="summary-section">
+          <div class="summary-card">
+            <h2>Order Summary</h2>
+
+            <div class="cart-items" id="cartItems">
+              {% if cart_items %} {% for item in cart_items %}
+              <div class="cart-item">
+                <div class="item-image">
+                  {% if item.product.image %}
+                  <img
+                    src="{{ item.product.image.url }}"
+                    alt="{{ item.product.name }}"
+                    style="
+                      width: 50px;
+                      height: 50px;
+                      object-fit: cover;
+                      border-radius: 8px;
+                    "
+                  />
+                  {% else %} 🛋️ {% endif %}
+                </div>
+                <div class="item-details">
+                  <div class="item-name">{{ item.product.name }}</div>
+                  <div class="item-qty">Quantity: {{ item.quantity }}</div>
+                </div>
+                <div class="item-price">₹{{ item.total_price }}</div>
+              </div>
+              {% endfor %} {% else %}
+              <div class="empty-cart">
+                <p>Your cart is empty</p>
+                <a href="{% url 'product_html' %}" style="color: #6366f1"
+                  >Continue Shopping</a
+                >
+              </div>
+              {% endif %}
+            </div>
+
+            <div class="summary-divider"></div>
+
+            <div class="summary-row">
+              <span>Subtotal</span>
+              <span>₹{{ subtotal|floatformat:2 }}</span>
+            </div>
+            <div class="summary-row">
+              <span>Shipping</span>
+              <span>₹{{ shipping }}</span>
+            </div>
+            <div class="summary-row">
+              <span>Tax (GST 18%)</span>
+              <span>₹{{ tax|floatformat:2 }}</span>
+            </div>
+            <div class="summary-total">
+              <span>Total</span>
+              <span>₹{{ total|floatformat:2 }}</span>
+            </div>
+
+            <button
+              type="submit"
+              form="checkoutForm"
+              class="checkout-btn"
+              id="checkoutBtn"
+              data-razorpay-enabled="{{ razorpay_enabled|yesno:'true,false' }}"
+            >
+              Complete Purchase
+            </button>
+
+            <div class="secure-note">
+              <svg
+                width="16"
+                height="16"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"
+                ></path>
+              </svg>
+              Your payment information is secure and encrypted
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="checkout-footer">
+        <p>&copy; 2025 HAVENLYNE. Your haven of modern tranquility.</p>
+      </footer>
+    </main>
+
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <script src="{% static 'js/checkout.js' %}"></script>
+    <script src="{% static 'js/theme-ui.js' %}"></script>
+    <script src="{% static 'js/global.js' %}"></script>
+  </body>
+</html>

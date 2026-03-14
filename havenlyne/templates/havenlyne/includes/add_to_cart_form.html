@@ -1,0 +1,6 @@
+<form action="{% url 'add_to_cart' product.id %}" method="post" data-add-to-cart-form class="{{ form_class|default:'' }}">
+    {% csrf_token %}
+    <button type="submit" class="{{ button_class|default:'premium-button-secondary' }}">
+        {{ button_label|default:'Add to Cart' }}
+    </button>
+</form>

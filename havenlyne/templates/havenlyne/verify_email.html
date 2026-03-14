@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+{% load static %}
+<html>
+  <body style="font-family: Arial, sans-serif; text-align: center; background: #f8f9fa; padding: 30px;">
+    <div style="background: white; border-radius: 10px; padding: 20px; display: inline-block;">
+      <h2 style="color: #2b2b2b;">Welcome to <span style="color: #2f7ddc;">Havenlyne</span>!</h2>
+      <p>Thank you for signing up. Please verify your account by clicking the button below.</p>
+      <a href="{{ verify_url }}" style="background: #2f7ddc; color: white; text-decoration: none; padding: 10px 20px; border-radius: 6px;">
+        Verify My Account
+      </a>
+      <p style="font-size: 13px; color: #555; margin-top: 20px;">
+        If you didn’t request this, you can ignore this email.
+      </p>
+    </div>
+  </body>
+</html>

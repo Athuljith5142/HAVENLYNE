@@ -1,0 +1,167 @@
+{% extends "admin/base_site.html" %}
+{% load static %}
+
+{% block extrahead %}
+  {{ block.super }}
+  <script src="{% static 'unfold/js/chart/chart.js' %}"></script>
+{% endblock %}
+
+{% block content %}
+  <div class="haven-admin-dashboard">
+    <section class="haven-admin-hero">
+      <div>
+        <span class="haven-admin-kicker">HAVENLYNE Commerce Console</span>
+        <h1>Manage orders, products, customers, and revenue from one premium dashboard.</h1>
+        <p>Monitor store health, act on low stock, and handle order fulfillment with a cleaner e-commerce workflow.</p>
+      </div>
+      <div class="haven-admin-actions">
+        {% for link in dashboard_quick_links %}
+          <a href="{{ link.url }}" class="haven-admin-action">{{ link.label }}</a>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="haven-admin-metrics">
+      {% for metric in dashboard_metrics %}
+        <article class="haven-admin-card metric-card metric-card--{{ metric.tone }}">
+          <span>{{ metric.label }}</span>
+          <strong>{{ metric.value }}</strong>
+          <p>{{ metric.hint }}</p>
+        </article>
+      {% endfor %}
+    </section>
+
+    <section class="haven-admin-grid">
+      <div class="haven-admin-card chart-card">
+        <div class="section-heading-row">
+          <div>
+            <h2>Daily Sales & Orders</h2>
+            <p>Track short-term performance across the last seven days.</p>
+          </div>
+        </div>
+        <canvas id="dailySalesChart"></canvas>
+      </div>
+
+      <div class="haven-admin-card chart-card">
+        <div class="section-heading-row">
+          <div>
+            <h2>Monthly Sales</h2>
+            <p>See broader revenue movement over recent months.</p>
+          </div>
+        </div>
+        <canvas id="monthlySalesChart"></canvas>
+      </div>
+    </section>
+
+    <section class="haven-admin-grid haven-admin-grid--secondary">
+      <div class="haven-admin-card">
+        <div class="section-heading-row">
+          <div>
+            <h2>Recent Orders</h2>
+            <p>Review the latest order activity and fulfillment state.</p>
+          </div>
+          <a href="{% url 'admin:havenlyne_order_changelist' %}" class="section-link">View all</a>
+        </div>
+        <div class="table-stack">
+          {% for order in dashboard_recent_orders %}
+            <div class="table-row-card">
+              <div>
+                <strong>{{ order.order_number }}</strong>
+                <span>{{ order.customer }} · {{ order.items }} item{{ order.items|pluralize }}</span>
+              </div>
+              <div>
+                <span>{{ order.total }}</span>
+                <span>{{ order.ordered_at|date:"M d, Y" }}</span>
+              </div>
+              <div>
+                <span class="status-pill">{{ order.order_status }}</span>
+                <span class="status-pill status-pill--muted">{{ order.payment_status }}</span>
+              </div>
+            </div>
+          {% empty %}
+            <p class="empty-copy">No orders yet.</p>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="haven-admin-card">
+        <div class="section-heading-row">
+          <div>
+            <h2>Notifications</h2>
+            <p>Store alerts that need attention.</p>
+          </div>
+        </div>
+        <div class="notification-stack">
+          {% for notice in dashboard_notifications %}
+            <div class="notification-pill notification-pill--{{ notice.tone }}">{{ notice.title }}</div>
+          {% empty %}
+            <div class="notification-pill notification-pill--success">Everything looks healthy right now.</div>
+          {% endfor %}
+        </div>
+
+        <div class="section-heading-row section-heading-row--spaced">
+          <div>
+            <h2>Low Stock</h2>
+            <p>Products that may need replenishment soon.</p>
+          </div>
+        </div>
+        <div class="table-stack compact-stack">
+          {% for product in dashboard_low_stock_products %}
+            <div class="table-row-card table-row-card--compact">
+              <div>
+                <strong>{{ product.name }}</strong>
+                <span>{{ product.category }}</span>
+              </div>
+              <div>
+                <span class="status-pill status-pill--warning">{{ product.stock }} left</span>
+              </div>
+            </div>
+          {% empty %}
+            <p class="empty-copy">No low-stock alerts.</p>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <section class="haven-admin-grid haven-admin-grid--secondary">
+      <div class="haven-admin-card">
+        <div class="section-heading-row">
+          <div>
+            <h2>Top Products</h2>
+            <p>Best performing products by quantity sold.</p>
+          </div>
+        </div>
+        <div class="table-stack compact-stack">
+          {% for product in dashboard_top_products %}
+            <div class="table-row-card table-row-card--compact">
+              <div>
+                <strong>{{ product.name }}</strong>
+                <span>{{ product.quantity_sold }} sold</span>
+              </div>
+              <div>
+                <span>{{ product.revenue }}</span>
+              </div>
+            </div>
+          {% empty %}
+            <p class="empty-copy">No product sales yet.</p>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="haven-admin-card">
+        <div class="section-heading-row">
+          <div>
+            <h2>Applications</h2>
+            <p>Jump directly into the core admin sections.</p>
+          </div>
+        </div>
+        <div class="admin-app-shell">
+          {% include "unfold/helpers/app_list_default.html" %}
+        </div>
+      </div>
+    </section>
+  </div>
+
+  {{ dashboard_sales_chart|json_script:"dashboard-sales-chart" }}
+  {{ dashboard_monthly_chart|json_script:"dashboard-monthly-chart" }}
+{% endblock %}

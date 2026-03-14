@@ -1,0 +1,250 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HAVENLYNE - Refined Home Decor</title>
+    {% include "havenlyne/includes/theme_head.html" %}
+    <link rel="stylesheet" href="{% static 'css/home.css' %}">
+    <link rel="stylesheet" href="{% static 'css/theme-ui.css' %}">
+    <link rel="stylesheet" href="{% static 'css/global.css' %}">
+</head>
+<body>
+    {% include "havenlyne/includes/site_header.html" with active_page='home' %}
+
+    <main class="home-page">
+        <section class="hero-section page-hero">
+            <div class="site-shell hero-grid">
+                <div class="hero-copy reveal">
+                    <span class="eyebrow">Curated calm for modern living</span>
+                    <h1>Design a home that feels quietly luxurious.</h1>
+                    <p>
+                        HAVENLYNE brings together sculptural lighting, warm textures, versatile furniture,
+                        and thoughtful details for spaces that feel elevated from the moment you walk in.
+                    </p>
+                    <div class="hero-actions">
+                        <a href="{% url 'product_html' %}" class="premium-button">Shop Collections</a>
+                        <a href="{% url 'ai_html' %}" class="premium-button-secondary">Get AI Recommendations</a>
+                    </div>
+                    <div class="hero-metrics">
+                        <article>
+                            <strong>1200+</strong>
+                            <span>Design-led pieces</span>
+                        </article>
+                        <article>
+                            <strong>48h</strong>
+                            <span>Fast dispatch on ready stock</span>
+                        </article>
+                        <article>
+                            <strong>4.9/5</strong>
+                            <span>Customer design satisfaction</span>
+                        </article>
+                    </div>
+                </div>
+
+                <div class="hero-visual reveal">
+                    <div class="hero-slider-card glass-card">
+                        <div class="slider" id="slider">
+                            <article class="slide">
+                                <img src="{% static 'images/demo1.jpg' %}" alt="Curated living room with layered neutral decor">
+                                <div class="slide-caption">
+                                    <span>Signature Story</span>
+                                    <h2>Adorn</h2>
+                                    <p>Sustainable details, soft glow, and effortless warmth.</p>
+                                </div>
+                            </article>
+                            <article class="slide">
+                                <img src="{% static 'images/demo2.jpg' %}" alt="Premium interior styling with elegant furnishings">
+                                <div class="slide-caption">
+                                    <span>New Season</span>
+                                    <h2>Grace</h2>
+                                    <p>Refined silhouettes that bring harmony to everyday spaces.</p>
+                                </div>
+                            </article>
+                            <article class="slide">
+                                <img src="{% static 'images/demo3.jpg' %}" alt="Luxury home accents arranged in a warm interior">
+                                <div class="slide-caption">
+                                    <span>Best Seller</span>
+                                    <h2>Bloom</h2>
+                                    <p>Designed with purpose and crafted for lasting beauty.</p>
+                                </div>
+                            </article>
+                        </div>
+                        <div class="slider-controls">
+                            <button type="button" id="prevBtn" aria-label="Previous slide">Prev</button>
+                            <button type="button" id="nextBtn" aria-label="Next slide">Next</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-block">
+            <div class="site-shell">
+                <div class="section-intro reveal">
+                    <span class="eyebrow">Thoughtful highlights</span>
+                    <h2 class="section-heading">Pieces that instantly soften and elevate a room.</h2>
+                    <p class="section-copy">
+                        Explore premium favorites selected to create depth, comfort, and a cohesive atmosphere
+                        across living rooms, bedrooms, and entryways.
+                    </p>
+                </div>
+
+                <div class="featured-grid">
+                    {% for product in featured_products %}
+                    <article class="featured-card reveal">
+                        {% if product.image %}
+                        <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                        {% else %}
+                        <img src="{% static 'images/profile.webp' %}" alt="{{ product.name }}">
+                        {% endif %}
+                        <div>
+                            <span>{{ product.category|default:'Featured' }}</span>
+                            <h3>{{ product.name }}</h3>
+                            <p>{{ product.description|truncatechars:110 }}</p>
+                            <div class="featured-card__footer">
+                                <strong>Rs. {{ product.price }}</strong>
+                                {% include "havenlyne/includes/add_to_cart_form.html" with product=product button_class="premium-button-secondary" %}
+                            </div>
+                        </div>
+                    </article>
+                    {% endfor %}
+                </div>
+            </div>
+        </section>
+
+        <section class="section-block">
+            <div class="site-shell collection-shell glass-card reveal">
+                <div class="section-intro">
+                    <span class="eyebrow">Shop by mood</span>
+                    <h2 class="section-heading">A premium collection for every corner of your home.</h2>
+                </div>
+                <div class="collection-grid">
+                    <a href="{% url 'product_html' %}" class="collection-card collection-card--tall">
+                        <img src="{% static 'images/FoldableMulti-UseFurniture.webp' %}" alt="Space-saving furniture">
+                        <div class="collection-card__content">
+                            <span>Furniture</span>
+                            <h3>Flexible forms for compact living.</h3>
+                        </div>
+                    </a>
+                    <a href="{% url 'product_html' %}" class="collection-card">
+                        <img src="{% static 'images/hiddenstorage.webp' %}" alt="Hidden storage decor">
+                        <div class="collection-card__content">
+                            <span>Storage</span>
+                            <h3>Beautiful function</h3>
+                        </div>
+                    </a>
+                    <a href="{% url 'product_html' %}" class="collection-card">
+                        <img src="{% static 'images/MinimalistArtandHiddenStorage.webp' %}" alt="Minimal wall decor">
+                        <div class="collection-card__content">
+                            <span>Wall Accents</span>
+                            <h3>Quiet statement pieces</h3>
+                        </div>
+                    </a>
+                    <a href="{% url 'product_html' %}" class="collection-card collection-card--wide">
+                        <img src="{% static 'images/OakFramesandHiddenPrints.webp' %}" alt="Elegant framed wall art">
+                        <div class="collection-card__content">
+                            <span>Signature Styling</span>
+                            <h3>Layer texture, warmth, and character with curated decor stories.</h3>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-block">
+            <div class="site-shell experience-grid">
+                <div class="experience-copy reveal">
+                    <span class="eyebrow">Why customers stay</span>
+                    <h2 class="section-heading">The comfort of a boutique showroom, online.</h2>
+                    <p class="section-copy">
+                        We combine elevated visuals, meaningful product stories, and design assistance so your
+                        shopping journey feels as refined as the spaces you are creating.
+                    </p>
+                </div>
+                <div class="experience-cards">
+                    <article class="experience-card reveal">
+                        <strong>01</strong>
+                        <h3>Premium curation</h3>
+                        <p>Every product is selected for warmth, functionality, and visual longevity.</p>
+                    </article>
+                    <article class="experience-card reveal">
+                        <strong>02</strong>
+                        <h3>Design guidance</h3>
+                        <p>Use AI recommendations to match products to your room and aesthetic direction.</p>
+                    </article>
+                    <article class="experience-card reveal">
+                        <strong>03</strong>
+                        <h3>Effortless checkout</h3>
+                        <p>Clear totals, simple cart management, and responsive flows across all devices.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-block">
+            <div class="site-shell cta-panel reveal">
+                <div>
+                    <span class="eyebrow">Ready to refresh your space?</span>
+                    <h2>Start with one signature piece and let the room build around it.</h2>
+                </div>
+                <div class="cta-panel__actions">
+                    <a href="{% url 'product_html' %}" class="premium-button">Browse All Products</a>
+                    <a href="{% url 'about_html' %}" class="premium-button-secondary">Our Design Story</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="simple-footer">
+        <span>HAVENLYNE crafts premium home decor experiences with warm neutrals, thoughtful detail, and calm modern styling.</span>
+        <a href="{% url 'about_html' %}">Explore the brand</a>
+    </footer>
+
+    {% include "havenlyne/includes/cart_bootstrap.html" %}
+    <script src="{% static 'js/theme-ui.js' %}"></script>
+    <script src="{% static 'js/global.js' %}"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const slider = document.getElementById("slider");
+            const slides = Array.from(document.querySelectorAll(".slide"));
+            const nextBtn = document.getElementById("nextBtn");
+            const prevBtn = document.getElementById("prevBtn");
+            const revealItems = document.querySelectorAll(".reveal");
+            let currentSlide = 0;
+
+            function updateSlider() {
+                slider.style.transform = "translateX(-" + (currentSlide * 100) + "%)";
+            }
+
+            nextBtn.addEventListener("click", function () {
+                currentSlide = (currentSlide + 1) % slides.length;
+                updateSlider();
+            });
+
+            prevBtn.addEventListener("click", function () {
+                currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+                updateSlider();
+            });
+
+            window.setInterval(function () {
+                currentSlide = (currentSlide + 1) % slides.length;
+                updateSlider();
+            }, 5000);
+
+            const observer = new IntersectionObserver(function (entries) {
+                entries.forEach(function (entry) {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("is-visible");
+                    }
+                });
+            }, { threshold: 0.15 });
+
+            revealItems.forEach(function (item) {
+                observer.observe(item);
+            });
+        });
+    </script>
+</body>
+</html>

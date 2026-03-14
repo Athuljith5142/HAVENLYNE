@@ -1,0 +1,116 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About HAVENLYNE - Redefining Living Spaces</title>
+    {% include "havenlyne/includes/theme_head.html" %}
+    <link rel="stylesheet" href="{% static "css/styless.css" %}">
+    <link rel="stylesheet" href="{% static 'css/theme-ui.css' %}">
+    <link rel="stylesheet" href="{% static 'css/global.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    {% include "havenlyne/includes/site_header.html" with active_page='about' %}
+
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h2>Shopping Cart</h2>
+        </div>
+        <div class="cart-actions">
+            <button class="btn-close" id="cartClose">Close</button>
+            <button id="checkoutBtn" class="btn-checkout">Checkout</button>
+        </div>
+        <div class="cart-items-container">
+            <div class="empty-cart-message">
+                Your cart is currently empty.
+            </div>
+        </div>
+    </div>
+    <section class="hero-banner fade-in">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1>About HAVENLYNE</h1>
+            <div class="glowing-underline"></div>
+        </div>
+    </section>
+
+    <section id="story" class="brand-story section-padding">
+        <div class="container">
+            <div class="story-image fade-in">
+                <div class="image-placeholder">
+                    <img src="{% static "images/logo.jpg" %}" alt="A sophisticated and minimal living space">
+                </div>
+            </div>
+            <div class="story-content fade-in">
+                <h2 class="section-heading">Our Story</h2>
+                <p>HAVENLYNE was born with a vision to redefine living spaces. We believe in merging timeless design with modern aesthetics to create homes that inspire. Our journey began with a simple idea: that your home should be your most cherished haven, reflecting beauty, comfort, and character in every detail. We meticulously source and design pieces that stand the test of time, blending artisanal craftsmanship with contemporary needs.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="values" class="mission-values section-padding">
+        <div class="container">
+            <h2 class="section-heading fade-in">Our Guiding Principles</h2>
+            <div class="values-grid">
+                <div class="value-card fade-in" data-delay="0.1s">
+                    <div class="card-icon"><i class="fa-solid fa-sparkles"></i></div>
+                    <h3>Elegance</h3>
+                    <p>Creating sophisticated, timeless designs that elevate any space.</p>
+                </div>
+                <div class="value-card fade-in" data-delay="0.2s">
+                    <div class="card-icon"><i class="fa-solid fa-leaf"></i></div>
+                    <h3>Sustainability</h3>
+                    <p>Committed to ethical sourcing and eco-conscious materials for a better planet.</p>
+                </div>
+                <div class="value-card fade-in" data-delay="0.3s">
+                    <div class="card-icon"><i class="fa-regular fa-lightbulb"></i></div>
+                    <h3>Innovation</h3>
+                    <p>Pushing the boundaries of form and function in home decor design.</p>
+                </div>
+                <div class="value-card fade-in" data-delay="0.4s">
+                    <div class="card-icon"><i class="fa-solid fa-couch"></i></div>
+                    <h3>Comfort</h3>
+                    <p>Ensuring every piece provides luxurious comfort alongside exquisite style.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section section-padding">
+        <div class="container text-center fade-in">
+            <p class="cta-tagline">Transform your space with HAVENLYNE</p>
+            <a href="{% url 'product_html' %}" class="btn-primary">Explore Collections</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">FAQ</a>
+            </div>
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-pinterest"></i></a>
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+            </div>
+        </div>
+        <p class="copy-text">&copy; 2025 HAVENLYNE. All Rights Reserved.</p>
+    </footer>
+
+    
+    <button id="scrollToTopBtn" aria-label="Go to top of page">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    {% include "havenlyne/includes/cart_bootstrap.html" %}
+    <script src="{% static "js/script(1).js" %}"></script>
+    <script src="{% static 'js/cart.js' %}"></script>
+    <script src="{% static 'js/theme-ui.js' %}"></script>
+    <script src="{% static 'js/global.js' %}"></script>
+</body>
+</html>

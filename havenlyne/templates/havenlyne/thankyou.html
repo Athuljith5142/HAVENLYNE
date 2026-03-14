@@ -1,0 +1,22 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Thank You - HAVENLYNE</title>
+  <link rel="stylesheet" href="{% static 'css/login.css' %}">
+</head>
+<body>
+  <div class="thankyou-container">
+    <div class="popup">
+      <h1>🎉 Thank You for Your Purchase!</h1>
+      <p>Your order has been placed successfully.</p>
+      <p>We’ve sent an order confirmation email to <strong>{{ user.email }}</strong>.</p>
+      <a href="{% url 'home_html' %}" class="btn">Continue Shopping</a>
+    </div>
+  </div>
+</body>
+<script>
+localStorage.removeItem("cart");
+</script>
+</html>

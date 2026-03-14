@@ -1,0 +1,216 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Space-saving cloth hangers - HAVENLYNE</title>
+  <meta name="description" content="5-tier over-the-door organizer for visible, clutter-free storage of essentials.">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Cormorant+Garamond:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/product5.css' %}">
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <nav class="navbar">
+          <a href="home.html" class="logo">HAVENLYNE</a>
+
+          <ul class="nav-links">
+            <li><a href="home.html"><button class="btn2"><span class="spn2">Home</span></button></a></li>
+            <li><a href="product.html"><button class="btn2"><span class="spn2">Shop</span></button></a></li>
+            <li><a href="ai.html"><button class="btn2"><span class="spn2">Visualize</span></button></a></li>
+            <li><a href="about.html"><button class="btn2"><span class="spn2">About</span></button></a></li>
+          </ul>
+          <div class="nav-icons">
+    <a href=""><img src="{% static '/images/user.svg' %}" alt="Account"></a>
+    <a href=""><img src="{% static '/images/shopping-cart.svg' %}" alt="Cart"></a>
+  </div>
+      </nav>
+  </header>
+  
+  <!-- Product Section -->
+  <section class="product-section">
+  
+    <div class="product-container">
+      <!-- Image Gallery -->
+      <div class="product-gallery">
+        <div class="main-image-container">
+          <img id="mainImage" src="{% static "images/test1.webp" %}" alt="Door-Storage Organizer - Closed View" class="main-image">
+          <div class="storage-badge">Cloth Hangers</div>
+          <div class="zoom-overlay">
+            <span>🔍 View Details</span>
+          </div>
+        </div>
+
+        <div class="thumbnail-gallery">
+           <div class="thumbnail active" data-image="{% static "images/test1.webp" %}" data-alt="door-storage organizer - Open Compartment">
+            <img src="{% static "images/test1.webp" %}" alt="door-storage organizer">
+          </div>
+          <div class="thumbnail" data-image="{% static "images/doororganizer1.webp" %}" data-alt="door-storage organizer- Closed View">
+            <img src="{% static "images/doororganizer1.webp" %}"alt="door-storage organizer">
+          </div>
+         
+          <div class="thumbnail" data-image="{% static "images/doororganizer3.webp" %}" data-alt="door-storage organizer - Closed view">
+            <img src="{% static "images/doororganizer3.webp" %}" alt="door-storage organizer">
+          </div>
+        </div>
+      </div>
+
+      <!-- Product Info -->
+      <div class="product-info" id="productInfo">
+        <h1 class="product-title">Door-Storage Organizer</h1>
+        
+
+        <div class="product-price">
+          ₹499
+        </div>
+
+        <div class="tech-highlight">
+          <h4>
+            <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.031 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+            </svg>
+            Premium Style
+          </h4>
+          <p>This 4-tier over-the-door organizer is a practical storage solution designed to maximize unused space. Made with durable fabric and mesh front panels, it keeps items visible and neatly arranged. Perfect for storing toys, toiletries, towels, books, or daily essentials, it helps maintain a clutter-free home while being easy to hang and remove.</p>
+        </div>
+
+        <!-- Set Selection -->
+       <div class="set-selection">
+      <h4 class="selection-title">Choose Set</h4>
+      <div class="set-options">
+      <div class="set-option selected" data-set="single">
+      <div>
+        <div class="set-name">Single Piece</div>
+        <div class="set-info">1 </div>
+      </div>
+    </div>
+      <div class="set-option" data-set="pair">
+      <div>
+        <div class="set-name">Pair Set</div>
+        <div class="set-info">2 </div>
+      </div>
+    </div>
+    <div class="set-option" data-set="family">
+      <div>
+        <div class="set-name">Family Set</div>
+        <div class="set-info">4 </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+        <!-- Finish Selection -->
+
+       <!-- Features -->
+    <div class="features-grid">
+
+  <div class="feature-item">
+    <svg class="feature-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .843-3 1.875S10.343 11.75 12 11.75s3 .843 3 1.875S13.657 15.5 12 15.5m0-7.5V4m0 11.5V20"/>
+    </svg>
+    <span class="feature-text">5-Tier Design</span>
+  </div>
+
+  <div class="feature-item">
+    <svg class="feature-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6-2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+    </svg>
+    <span class="feature-text">Durable Fabric & Mesh</span>
+  </div>
+
+  <div class="feature-item">
+    <svg class="feature-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 2a10 10 0 100 20 10 10 0 000-20zM7 12h10M12 7v10"/>
+    </svg>
+    <span class="feature-text">Space-Saving</span>
+  </div>
+
+  <div class="feature-item">
+    <svg class="feature-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+    </svg>
+    <span class="feature-text">Easy to Hang & Remove</span>
+  </div>
+
+  <div class="feature-item">
+    <svg class="feature-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16"/>
+    </svg>
+    <span class="feature-text">Neat Organization</span>
+  </div>
+
+</div>
+
+<button class="add-to-cart-btn" id="addToCartBtn">
+  Add to Cart
+</button>
+
+  <!-- JavaScript -->
+  <script>
+  
+  const thumbnails = document.querySelectorAll('.thumbnail');
+  const mainImage = document.getElementById('mainImage');
+
+  thumbnails.forEach(thumbnail => {
+    thumbnail.addEventListener('click', () => {
+      thumbnails.forEach(t => t.classList.remove('active'));
+      thumbnail.classList.add('active');
+      mainImage.src = thumbnail.dataset.image;
+      mainImage.alt = thumbnail.dataset.alt;
+    });
+  });
+
+  
+  const setOptions = document.querySelectorAll('.set-option');
+  let selectedSet = "single"; 
+
+  setOptions.forEach(option => {
+    option.addEventListener('click', () => {
+      setOptions.forEach(o => o.classList.remove('selected'));
+      option.classList.add('selected');
+      selectedSet = option.dataset.set;
+    });
+  });
+
+  
+  const finishOptions = document.querySelectorAll('.finish-option');
+  const selectedFinishName = document.getElementById('selectedFinishName');
+  let selectedFinish = null;
+
+  finishOptions.forEach(option => {
+    option.addEventListener('click', () => {
+      finishOptions.forEach(o => o.classList.remove('selected'));
+      option.classList.add('selected');
+      selectedFinish = option.title;
+      if (selectedFinishName) {
+        selectedFinishName.textContent = selectedFinish;
+      }
+    });
+  });
+
+  
+  document.getElementById('addToCartBtn').addEventListener('click', () => {
+      alert(`Added to cart!\nSet: ${selectedSet}\nFinish: ${selectedFinish || "Default"}`);
+    });
+
+ 
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      document.getElementById('productInfo').classList.add('loaded');
+    }, 200);
+  });
+
+  
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+      e.preventDefault();
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+  });
+</script>
+</body>
+</html>

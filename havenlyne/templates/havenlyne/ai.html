@@ -1,0 +1,91 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {% include "havenlyne/includes/theme_head.html" %}
+    <title>HomeHaven — AI Decor Recommender</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Playfair+Display:wght@700;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static "css/home-decor-studio.css" %}">
+    <link rel="stylesheet" href="{% static 'css/theme-ui.css' %}">
+    <link rel="stylesheet" href="{% static 'css/global.css' %}">
+</head>
+<body>
+    {% include "havenlyne/includes/site_header.html" with active_page='recommendation' %}
+    <main class="recommendation-page">
+        <section class="page-shell recommendation-hero">
+            <div class="recommendation-hero__panel">
+                <span class="eyebrow">AI Styling Studio</span>
+                <h1 class="section-heading">Upload your room and get decor ideas that feel like HAVENLYNE.</h1>
+                <p class="section-copy">Preview your space, let the assistant read the mood, and discover pieces that fit your room with the same warm, premium direction used across the rest of the site.</p>
+            </div>
+        </section>
+
+        <div class="page-shell recommendation-layout">
+            <div class="card recommendation-card">
+                <h2>Upload your room photo</h2>
+                <p>Get instant recommendations on decor that complements your space.</p>
+                <div class="upload-box" id="uploadBox">
+                    <span id="uploadText">Drag & drop an image here<br>or click to browse</span>
+                    <input type="file" id="fileInput" accept="image/jpeg, image/png, image/webp" hidden>
+                    <img id="previewImg" src="" alt="Preview of uploaded room">
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn-primary" id="analyzeBtn">Analyze & Recommend</button>
+                    <button class="btn btn-secondary" id="clearBtn">Clear</button>
+                </div>
+            </div>
+            <div class="cart-sidebar" id="cartSidebar">
+                <div class="cart-header">
+                    <h2>Shopping Cart</h2>
+                </div>
+                <div class="cart-actions">
+                    <button class="btn-close" id="cartClose">Close</button>
+                    <button id="checkoutBtn" class="btn-checkout">Checkout</button>
+                </div>
+                <div class="cart-items-container">
+                    <div class="empty-cart-message">
+                        Your cart is currently empty.
+                    </div>
+                </div>
+            </div>
+            <div class="card recommendation-card">
+                <h2>AI Recommendations</h2>
+                <div id="recommendations" class="recommendations">
+                    <p style="color:var(--placeholder-color);">No recommendations yet. Upload and analyze a photo!</p>
+                </div>
+            </div>
+        </div>
+    </main>
+    <script>
+    const STATIC_URL = "{% static '' %}";
+    </script>
+    <script src="{% static "js/home-decor-studio.js" %}">
+       
+    </script>
+    <script>
+      const STATIC_URL = "{% get_static_prefix %}";
+
+const predefinedProducts = [
+    {% for p in products %}
+    {
+        name: "{{ p.name|escapejs }}",
+        tags: "{{ p.tags|default_if_none:''|escapejs }}",
+        Image: "{{ p.image.url }}"
+    }{% if not forloop.last %},{% endif %}
+    {% endfor %}
+];
+
+
+    
+
+    </script>
+    {% include "havenlyne/includes/cart_bootstrap.html" %}
+    <script src="{% static 'js/cart.js' %}"></script>
+    <script src="{% static 'js/theme-ui.js' %}"></script>
+    <script src="{% static 'js/global.js' %}"></script>
+</body>
+</html>

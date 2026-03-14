@@ -1,0 +1,336 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HAVENLYNE - Redefining Modern Elegance</title>
+    {% include "havenlyne/includes/theme_head.html" %}
+    <link rel="stylesheet" href="{% static "css/landing.css" %}">
+    <link rel="stylesheet" href="{% static 'css/theme-ui.css' %}">
+    <link rel="stylesheet" href="{% static 'css/global.css' %}">
+  </head>
+  <body>
+    {% include "havenlyne/includes/site_header.html" with active_page='home' %}
+
+    <section class="hero">
+      <div class="hero-content">
+        <h1 class="hero-title">Redefining Modern Elegance</h1>
+        <p class="hero-description">
+          Crafted for calm living, Havenlyne blends sculptural decor, warm
+          materials, and thoughtful details into a home that feels elevated.
+        </p>
+        <button class="cta-button trigger-login-modal">Shop Now</button>
+      </div>
+      <div class="hero-image">
+        <img src="{% static '/images/image(7).webp' %}" alt="" />
+      </div>
+    </section>
+
+    <h2 class="section-title">Featured Collections</h2>
+
+    <div class="collections" id="collections">
+      <div class="collection-card trigger-login-modal">
+        <img
+          src="{% static '/images/FoldableMulti-UseFurniture.webp' %}"
+          alt="Furniture"
+        />
+        <div class="collection-label">Furniture</div>
+      </div>
+      <div class="collection-card trigger-login-modal">
+        <img
+          src="{% static '/images/ModularTouchLEDWallLights.webp' %}"
+          alt="Lighting"
+        />
+        <div class="collection-label">Lighting</div>
+      </div>
+      <div class="collection-card trigger-login-modal">
+        <img src="{% static '/images/ceramics.png' %}" alt="Ceramics" />
+        <div class="collection-label">Ceramics</div>
+      </div>
+      <div class="collection-card trigger-login-modal">
+        <img
+          src="{% static '/images/levitatingplanter.png' %}"
+          alt="Planters"
+        />
+        <div class="collection-label">Planters</div>
+      </div>
+    </div>
+
+    <div class="view-all">
+      <a href="{% url 'product_html' %}" class="trigger-login-modal">View All Collections</a>
+    </div>
+
+    <h2 class="section-title">Sustainability Highlight</h2>
+
+    <section class="sustainability" id="sustainability">
+      <h2>Consciously Designed. Endlessly Loved.</h2>
+      <div class="sustainability-content">
+        <div class="newsletter">
+          <h3>A Refined Perspective.</h3>
+          <form onsubmit="handleNewsletter(event)" >
+            <input
+              type="email"
+              class="newsletter-input"
+              placeholder="Enter your email"
+              required
+            />
+            <button type="submit" class="newsletter-submit">→</button>
+          </form>
+        </div>
+        <div>
+          <div class="features">
+            <div class="feature">
+              <div class="feature-icon">🍃</div>
+              <div class="feature-title">Thoughtful</div>
+              <div class="feature-subtitle">Crafted</div>
+            </div>
+            <div class="feature">
+              <div class="feature-icon">🌸</div>
+              <div class="feature-title">Eco</div>
+              <div class="feature-subtitle">Friendly</div>
+            </div>
+            <div class="feature">
+              <div class="feature-icon">♻️</div>
+              <div class="feature-title">Full-circle</div>
+              <div class="feature-subtitle">Care</div>
+            </div>
+          </div>
+          <div class="testimonials" style="margin-top: 50px">
+            <div class="testimonial">
+              <p class="testimonial-text">
+                "Consciously Designed. Endlessly Loved."
+              </p>
+              <p class="testimonial-author">Anya S.</p>
+              <div class="stars">★★★★☆</div>
+            </div>
+            <div class="testimonial">
+              <p class="testimonial-text">"Piece Irot Ita Igned Smet!"</p>
+              <p class="testimonial-author">Mark S.</p>
+              <div class="stars">★★★★★</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div>
+        <div class="footer-logo">HAVENLYNE</div>
+        <p style="font-size: 11px; color: #8a8a8a; margin-top: 10px">
+          © 2024 HAVENLYNE
+        </p>
+      </div>
+      <div class="footer-links">
+        <a href="#faqs">FAQs</a>
+        <a href="#contact">Contact</a>
+        <a href="#shipping">Shipping & Returns</a>
+      </div>
+      <div class="social-icons">
+        <div class="social-icon" onclick="alert('Instagram')">📷</div>
+        <div class="social-icon" onclick="alert('Pinterest')">📌</div>
+        <div class="social-icon" onclick="alert('Facebook')">f</div>
+      </div>
+    </footer>
+
+    <div id="toastContainer" class="toast-container"></div>
+    {% if messages %}
+      <div id="django-messages" hidden>
+        {% for message in messages %}
+          <div data-message="{{ message }}" data-level="{{ message.tags|default:'info' }}"></div>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    <div id="loginModal" class="modal-overlay">
+      <div class="modal-content">
+        <span class="close-modal-btn">&times;</span>
+        <div class="modal-header">
+          <button class="modal-tab active" data-form="login-form">Login</button>
+          <button class="modal-tab" data-form="signup-form">Sign Up</button>
+        </div>
+        <div id="login-form" class="modal-form active">
+          <form id="loginForm" method="POST" action="{% url 'login'%}">
+            {% csrf_token %}
+            <h2>Welcome Back</h2>
+            <input
+              type="email"
+              name="email"
+              placeholder="Email Address"
+              required
+            />
+            <input
+              type="password"
+              name="password"
+              placeholder="Password"
+              required
+            />
+            <button type="submit" class="auth-submit-btn">Login</button>
+            <a href="{% url 'reset_password' %}" class="forgot-password">Forgot Password?</a>
+          </form>
+        </div>
+        <div id="signup-form" class="modal-form">
+          <form id="signupForm" method="POST" action="{% url 'signup' %}">
+            {% csrf_token %}
+            <h2>Create Account</h2>
+            <input type="text" name="name" placeholder="Full Name" required />
+            <input
+              type="email"
+              name="email"
+              placeholder="Email Address"
+              required
+            />
+            <input
+              type="password"
+              name="password"
+              placeholder="Password"
+              required
+            />
+            <button type="submit" class="auth-submit-btn">Sign Up</button>
+            <p class="modal-terms">
+              By signing up, you agree to our Terms and Privacy Policy.
+            </p>
+          </form>
+        </div>
+    </div>
+    <script src="{% static 'js/login.js' %}"></script>
+    <script src="{% static 'js/sip.js' %}"></script>
+    <script src="{% static 'js/theme-ui.js' %}"></script>
+    <script src="{% static 'js/global.js' %}"></script>
+    <script>
+      function scrollToCollections() {
+        document
+          .getElementById("collections")
+          .scrollIntoView({ behavior: "smooth" });
+      }
+
+      function handleNewsletter(e) {
+        e.preventDefault();
+        const email = e.target.querySelector("input").value;
+        alert(`Thank you for subscribing with ${email}!`);
+        e.target.reset();
+      }
+
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute("href"));
+          if (target) {
+            target.scrollIntoView({ behavior: "smooth" });
+          }
+        });
+      });
+
+      window.addEventListener("scroll", () => {
+        const scrolled = window.pageYOffset;
+        const heroImage = document.querySelector(".hero-image");
+        if (heroImage) {
+          heroImage.style.transform = `translateY(${scrolled * 0.3}px)`;
+        }
+      });
+
+      const observerOptions = {
+        threshold: 0.2,
+        rootMargin: "0px 0px -100px 0px",
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.style.animation = "fadeInUp 0.6s ease forwards";
+          }
+        });
+      }, observerOptions);
+
+      document.querySelectorAll(".collection-card").forEach((card) => {
+        observer.observe(card);
+      });
+      const profileToggle = document.getElementById("profileToggle");
+      const profileCard = document.getElementById("profileCard");
+      profileToggle.addEventListener("click", () => {
+        profileCard.classList.toggle("active");
+      });
+      const cartToggle = document.getElementById("cartToggle");
+      const cartTab = document.getElementById("cartTab");
+      const overlay = document.querySelector(".cart-overlay");
+      const closeCartBtn = document.querySelector(".close-cart-btn");
+
+      const loginModal = document.getElementById("loginModal");
+      
+      const loginTriggers = document.querySelectorAll(".trigger-login-modal"); 
+      
+      const closeLoginModalBtn = document.querySelector(".close-modal-btn");
+      const modalTabs = document.querySelectorAll(".modal-tab");
+      const loginSignupBtn = document.querySelector(".login-signup-btn");
+
+      function openModal(e) {
+        if (e) {
+          e.preventDefault();
+        }
+        loginModal.style.display = "flex";
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeModal() {
+        loginModal.style.display = "none";
+        document.body.style.overflow = "auto";
+      }
+
+      loginTriggers.forEach(btn => {
+          btn.addEventListener("click", openModal);
+      });
+      
+      closeLoginModalBtn.addEventListener("click", closeModal);
+      
+      if (loginSignupBtn) {
+        loginSignupBtn.addEventListener("click", (e) => {
+          e.preventDefault();
+          openModal(e); 
+          profileCard.classList.remove("active"); 
+        });
+      }
+
+      window.addEventListener("click", (event) => {
+        if (event.target === loginModal) {
+          closeModal();
+        }
+      });
+
+      modalTabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          const formId = tab.getAttribute("data-form");
+
+          modalTabs.forEach((t) => t.classList.remove("active"));
+          document
+            .querySelectorAll(".modal-form")
+            .forEach((f) => f.classList.remove("active"));
+
+          tab.classList.add("active");
+          document.getElementById(formId).classList.add("active");
+        });
+      });
+
+      function handleAuth(e, type) {
+        e.preventDefault();
+        const form = e.target;
+        const email = form.querySelector('input[type="email"]').value;
+
+        alert(`Attempting to ${type} with email: ${email}`);
+      }
+
+      {% if messages %}
+      const authRelatedMessages = Array.from(document.querySelectorAll("#django-messages [data-message]")).some((messageNode) => {
+        const message = (messageNode.dataset.message || "").toLowerCase();
+        if (message.includes("logged out")) {
+          return false;
+        }
+        return ["login", "sign up", "account", "password", "verify", "invalid"].some((keyword) => message.includes(keyword));
+      });
+
+      if (authRelatedMessages) {
+        openModal();
+      }
+      {% endif %}
+    </script>
+  </body>
+</html>

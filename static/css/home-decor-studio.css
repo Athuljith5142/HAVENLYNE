@@ -1,0 +1,171 @@
+:root {
+  --placeholder-color: #8a8177;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  color: var(--theme-text);
+  background:
+    radial-gradient(circle at top left, rgba(212, 167, 106, 0.16), transparent 28%),
+    radial-gradient(circle at bottom right, rgba(143, 110, 75, 0.12), transparent 24%),
+    var(--theme-bg);
+}
+
+.recommendation-page {
+  display: grid;
+  gap: 2rem;
+  padding-bottom: 3rem;
+}
+
+.recommendation-hero {
+  margin-top: 0.2rem;
+}
+
+.recommendation-hero__panel {
+  display: grid;
+  gap: 1rem;
+  padding: clamp(1.6rem, 4vw, 2.5rem);
+  border-radius: 34px;
+  border: 1px solid var(--theme-border);
+  background: linear-gradient(135deg, rgba(198, 154, 99, 0.16), rgba(255, 248, 240, 0.92));
+  box-shadow: var(--theme-shadow);
+}
+
+html[data-theme="dark"] .recommendation-hero__panel {
+  background: linear-gradient(135deg, rgba(223, 178, 120, 0.14), rgba(34, 28, 24, 0.92));
+}
+
+.recommendation-layout {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.4rem;
+  align-items: start;
+}
+
+.recommendation-card {
+  min-height: 580px;
+  display: grid;
+  align-content: start;
+  gap: 1rem;
+  padding: 1.6rem;
+  border-radius: 30px;
+  background: var(--theme-surface);
+  border: 1px solid var(--theme-border);
+  box-shadow: var(--theme-shadow);
+}
+
+.recommendation-card h2 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(2rem, 4vw, 2.7rem);
+  line-height: 1;
+  color: var(--theme-text);
+}
+
+.recommendation-card p {
+  color: var(--theme-text-muted);
+  line-height: 1.75;
+}
+
+.upload-box {
+  position: relative;
+  min-height: 320px;
+  border: 2px dashed var(--theme-border-strong);
+  border-radius: 24px;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  color: var(--placeholder-color);
+  background: linear-gradient(180deg, var(--theme-surface-strong), rgba(255, 252, 247, 0.7));
+  cursor: pointer;
+  overflow: hidden;
+  transition: border-color 0.25s ease, transform 0.25s ease, background-color 0.25s ease;
+}
+
+html[data-theme="dark"] .upload-box {
+  background: linear-gradient(180deg, rgba(46, 39, 33, 0.9), rgba(26, 21, 18, 0.88));
+}
+
+.upload-box:hover {
+  border-color: var(--theme-accent);
+  transform: translateY(-2px);
+}
+
+#uploadText {
+  font-size: 1.15rem;
+  line-height: 1.45;
+}
+
+#previewImg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: none;
+}
+
+.btn-group {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.btn-group .btn {
+  flex: 1 1 220px;
+  min-height: 54px;
+}
+
+.recommendations {
+  min-height: 420px;
+  display: grid;
+  align-content: start;
+  gap: 1rem;
+}
+
+.recommend-item {
+  display: grid;
+  gap: 0.85rem;
+  padding: 1rem;
+  border-radius: 22px;
+  border: 1px solid var(--theme-border);
+  background: var(--theme-surface-strong);
+}
+
+.recommend-img {
+  width: 100%;
+  max-width: 220px;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 18px;
+  box-shadow: 0 18px 28px rgba(53, 35, 18, 0.12);
+}
+
+@media (max-width: 980px) {
+  .recommendation-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .recommendation-card {
+    min-height: auto;
+  }
+}
+
+@media (max-width: 640px) {
+  .recommendation-page {
+    gap: 1.2rem;
+  }
+
+  .recommendation-card {
+    padding: 1.2rem;
+    border-radius: 24px;
+  }
+
+  .upload-box {
+    min-height: 260px;
+  }
+}

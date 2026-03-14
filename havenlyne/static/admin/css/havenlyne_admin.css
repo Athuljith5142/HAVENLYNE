@@ -1,0 +1,252 @@
+.haven-admin-dashboard {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.haven-admin-hero,
+.haven-admin-card {
+  border: 1px solid rgba(173, 130, 82, 0.18);
+  background: linear-gradient(180deg, rgba(255, 251, 245, 0.96), rgba(248, 240, 229, 0.92));
+  border-radius: 28px;
+  box-shadow: 0 24px 55px rgba(84, 58, 31, 0.08);
+}
+
+.dark .haven-admin-hero,
+.dark .haven-admin-card {
+  background: linear-gradient(180deg, rgba(37, 29, 24, 0.96), rgba(28, 21, 18, 0.92));
+  border-color: rgba(223, 177, 119, 0.14);
+  box-shadow: 0 24px 55px rgba(0, 0, 0, 0.24);
+}
+
+.haven-admin-hero {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: minmax(0, 1.3fr) minmax(280px, 0.7fr);
+  padding: 1.6rem;
+}
+
+.haven-admin-kicker {
+  display: inline-block;
+  margin-bottom: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 0.75rem;
+  color: #9a6a3b;
+}
+
+.dark .haven-admin-kicker {
+  color: #dfb177;
+}
+
+.haven-admin-hero h1 {
+  font-size: clamp(2rem, 3vw, 3rem);
+  line-height: 1;
+  margin: 0 0 0.8rem;
+}
+
+.haven-admin-hero p,
+.metric-card p,
+.section-heading-row p,
+.table-row-card span,
+.empty-copy {
+  color: #75604e;
+}
+
+.dark .haven-admin-hero p,
+.dark .metric-card p,
+.dark .section-heading-row p,
+.dark .table-row-card span,
+.dark .empty-copy {
+  color: #d1bca8;
+}
+
+.haven-admin-actions {
+  display: grid;
+  gap: 0.75rem;
+  align-content: start;
+}
+
+.haven-admin-action,
+.section-link {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0.9rem 1.1rem;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 700;
+  color: #291d15;
+  background: linear-gradient(135deg, #e3b77d, #c98d55);
+  box-shadow: 0 16px 28px rgba(127, 86, 42, 0.16);
+}
+
+.haven-admin-metrics,
+.haven-admin-grid {
+  display: grid;
+  gap: 1rem;
+}
+
+.haven-admin-metrics {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.haven-admin-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.haven-admin-grid--secondary {
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+}
+
+.haven-admin-card {
+  padding: 1.35rem;
+}
+
+.metric-card {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.metric-card span {
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #8a6b4d;
+}
+
+.metric-card strong {
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.metric-card--warning strong { color: #bf7b2f; }
+.metric-card--success strong { color: #50806c; }
+.metric-card--accent strong { color: #9a6a3b; }
+.metric-card--accent-soft strong { color: #b4855c; }
+
+.section-heading-row {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.section-heading-row h2 {
+  margin: 0 0 0.2rem;
+  font-size: 1.2rem;
+}
+
+.section-heading-row--spaced {
+  margin-top: 1.5rem;
+}
+
+.table-stack,
+.notification-stack {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.table-row-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) auto auto;
+  gap: 1rem;
+  align-items: center;
+  padding: 0.95rem 1rem;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.58);
+  border: 1px solid rgba(173, 130, 82, 0.14);
+}
+
+.dark .table-row-card {
+  background: rgba(255, 255, 255, 0.03);
+  border-color: rgba(223, 177, 119, 0.12);
+}
+
+.table-row-card strong {
+  display: block;
+  margin-bottom: 0.15rem;
+}
+
+.table-row-card--compact {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.status-pill,
+.notification-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.45rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  background: rgba(209, 164, 107, 0.16);
+  color: #8d5e33;
+}
+
+.status-pill--muted {
+  background: rgba(117, 96, 78, 0.1);
+  color: inherit;
+}
+
+.status-pill--warning,
+.notification-pill--warning {
+  background: rgba(232, 170, 73, 0.16);
+  color: #b97117;
+}
+
+.notification-pill--danger {
+  background: rgba(210, 103, 84, 0.14);
+  color: #b4503f;
+}
+
+.notification-pill--success {
+  background: rgba(91, 145, 108, 0.14);
+  color: #4d8360;
+}
+
+.notification-pill--info {
+  background: rgba(132, 103, 196, 0.14);
+  color: #6a58a7;
+}
+
+.compact-stack .table-row-card {
+  padding: 0.85rem 0.95rem;
+}
+
+.admin-app-shell .app-list {
+  background: transparent;
+}
+
+.chart-card canvas {
+  max-height: 320px;
+}
+
+@media (max-width: 1280px) {
+  .haven-admin-metrics {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1024px) {
+  .haven-admin-hero,
+  .haven-admin-grid,
+  .haven-admin-grid--secondary {
+    grid-template-columns: 1fr;
+  }
+
+  .haven-admin-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .haven-admin-metrics {
+    grid-template-columns: 1fr;
+  }
+
+  .table-row-card,
+  .table-row-card--compact {
+    grid-template-columns: 1fr;
+  }
+}

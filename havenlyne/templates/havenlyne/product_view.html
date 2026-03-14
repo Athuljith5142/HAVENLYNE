@@ -1,0 +1,136 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{ product.name }} - HAVENLYNE</title>
+    <meta name="description" content="{{ product.description }}" />
+    {% include "havenlyne/includes/theme_head.html" %}
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="{% static 'css/product5.css' %}" />
+    <link rel="stylesheet" href="{% static 'css/theme-ui.css' %}" />
+    <link rel="stylesheet" href="{% static 'css/global.css' %}" />
+  </head>
+  <body>
+    {% include "havenlyne/includes/site_header.html" with active_page='collections' %}
+
+    <main class="product-page">
+      <section class="page-shell product-hero">
+        <div class="product-hero__panel">
+          <span class="eyebrow">Signature Product</span>
+          <h1 class="section-heading">A sculpted accent designed to bring warmth, texture, and calm to your room.</h1>
+          <p class="section-copy">Explore the piece in detail, review key features, and add it to your cart through the same polished flow used across HAVENLYNE.</p>
+        </div>
+      </section>
+
+      <section class="page-shell product-stage">
+        <div class="product-layout">
+          <div class="product-gallery glass-card">
+            <div class="main-image-container">
+              {% if product.image %}
+              <img id="mainImage" src="{{ product.image.url }}" alt="{{ product.name }}" class="main-image" />
+              {% else %}
+              <img id="mainImage" src="{% static 'images/placeholder.webp' %}" alt="Product Image" class="main-image" />
+              {% endif %}
+              <div class="storage-badge">{{ product.category|default:'Decor' }}</div>
+              <div class="zoom-overlay"><span>View Details</span></div>
+            </div>
+
+            <div class="thumbnail-gallery">
+              {% if product.image %}
+              <div class="thumbnail active" data-image="{{ product.image.url }}">
+                <img src="{{ product.image.url }}" alt="{{ product.name }}" />
+              </div>
+              {% endif %}
+              {% if product.thumbnail2 %}
+              <div class="thumbnail" data-image="{{ product.thumbnail2.url }}">
+                <img src="{{ product.thumbnail2.url }}" alt="{{ product.name }} - View 2" />
+              </div>
+              {% endif %}
+              {% if product.thumbnail3 %}
+              <div class="thumbnail" data-image="{{ product.thumbnail3.url }}">
+                <img src="{{ product.thumbnail3.url }}" alt="{{ product.name }} - View 3" />
+              </div>
+              {% endif %}
+            </div>
+          </div>
+
+          <div class="product-info glass-card" id="productInfo">
+            <div class="product-header">
+              <span class="product-kicker">{{ product.category|default:'Premium decor' }}</span>
+              <h2 class="product-title">{{ product.name }}</h2>
+              <div class="product-price">Rs. {{ product.price }}</div>
+              <p class="product-description">{{ product.description|default:product.description1 }}</p>
+            </div>
+
+            <div class="tech-highlight">
+              <h4>
+                <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.031 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                </svg>
+                Key Highlights
+              </h4>
+              <p>{{ product.description1|default:product.description }}</p>
+            </div>
+
+            <div class="features-section">
+              <div class="features-heading">
+                <span class="eyebrow">What makes it special</span>
+                <h3>Built to look elevated in everyday spaces.</h3>
+              </div>
+              <div class="features-grid">
+                <div class="feature-item"><span class="feature-text">{{ product.features1|default:'Thoughtful design detailing' }}</span></div>
+                <div class="feature-item"><span class="feature-text">{{ product.features2|default:'Premium material finish' }}</span></div>
+                <div class="feature-item"><span class="feature-text">{{ product.features3|default:'Easy to style with neutral interiors' }}</span></div>
+                <div class="feature-item"><span class="feature-text">Durable build</span></div>
+              </div>
+            </div>
+
+            <div class="product-assurance">
+              <article>
+                <strong>Fast dispatch</strong>
+                <span>Ready-stock orders are processed quickly.</span>
+              </article>
+              <article>
+                <strong>Curated quality</strong>
+                <span>Each piece is selected for feel, function, and longevity.</span>
+              </article>
+              <article>
+                <strong>Secure checkout</strong>
+                <span>Carry this item straight into the polished checkout flow.</span>
+              </article>
+            </div>
+
+            <div class="action-buttons">
+              {% include "havenlyne/includes/add_to_cart_form.html" with product=product button_class="premium-button-secondary product-action-button" form_class="product-action-form" %}
+              <form action="{% url 'buy_now' product.id %}" method="post" class="product-action-form">
+                {% csrf_token %}
+                <button class="premium-button product-action-button" type="submit">Buy Now</button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <div class="cart-sidebar" id="cartSidebar">
+          <div class="cart-header">
+            <h2>Shopping Cart</h2>
+          </div>
+          <div class="cart-actions">
+            <button class="btn-close" id="cartClose" type="button">Close</button>
+            <button id="checkoutBtn" class="btn-checkout" type="button">Checkout</button>
+          </div>
+          <div class="cart-items-container">
+            <div class="empty-cart-message">Your cart is currently empty.</div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    {% include "havenlyne/includes/cart_bootstrap.html" %}
+    <script src="{% static 'js/product1.js' %}"></script>
+    <script src="{% static 'js/cart.js' %}"></script>
+    <script src="{% static 'js/theme-ui.js' %}"></script>
+    <script src="{% static 'js/global.js' %}"></script>
+  </body>
+</html>

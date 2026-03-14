@@ -1,0 +1,17 @@
+{{ cart_items_json|json_script:"initial-cart-data" }}
+<script>
+  (function () {
+    const cartDataElement = document.getElementById("initial-cart-data");
+    if (!cartDataElement) {
+      return;
+    }
+
+    try {
+      const serverCart = JSON.parse(cartDataElement.textContent);
+      window.__INITIAL_CART__ = Array.isArray(serverCart) ? serverCart : [];
+      localStorage.setItem("cart", JSON.stringify(window.__INITIAL_CART__));
+    } catch (error) {
+      console.error("Unable to bootstrap cart data.", error);
+    }
+  })();
+</script>

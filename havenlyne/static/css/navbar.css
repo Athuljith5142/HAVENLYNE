@@ -1,0 +1,217 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@400;500;600;700&display=swap');
+
+:root {
+    --nav-height: 88px;
+}
+
+body {
+    padding-top: var(--nav-height);
+}
+
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    min-height: var(--nav-height);
+    padding: 18px 28px;
+    border-bottom: 1px solid var(--theme-border);
+    background: rgba(255, 250, 244, 0.78);
+    backdrop-filter: blur(18px);
+    box-shadow: 0 14px 32px rgba(56, 40, 26, 0.08);
+}
+
+html[data-theme="dark"] header {
+    background: rgba(18, 16, 14, 0.82);
+}
+
+.logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    letter-spacing: 0.24em;
+    color: var(--theme-text);
+    display: flex;
+    align-items: center;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(1rem, 2vw, 2rem);
+    flex: 1;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--theme-text-muted);
+    font-size: 0.76rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    font-family: 'Manrope', sans-serif;
+    padding-bottom: 8px;
+    border-bottom: 1px solid transparent;
+    font-weight: 700;
+}
+
+nav a:hover,
+nav a.active {
+    color: var(--theme-text);
+    border-bottom-color: var(--theme-accent);
+}
+
+.nav-icons {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.account-container {
+    position: relative;
+}
+
+.account-container img,
+.icon-cart img {
+    width: 20px;
+    height: 20px;
+}
+
+.account-container > img,
+.icon-cart,
+.theme-toggle {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    border: 1px solid var(--theme-border);
+    background: var(--theme-surface-strong);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 12px 24px rgba(60, 42, 24, 0.08);
+}
+
+.account-container > img {
+    cursor: pointer;
+}
+
+.profile-card {
+    position: absolute;
+    top: calc(100% + 12px);
+    right: 0;
+    width: min(280px, calc(100vw - 2rem));
+    background: var(--theme-surface);
+    border: 1px solid var(--theme-border);
+    border-radius: 22px;
+    box-shadow: var(--theme-shadow);
+    padding: 16px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: all 0.25s ease;
+    z-index: 1010;
+}
+
+.account-container:hover .profile-card,
+.profile-card.active,
+.profile-card.show-card {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.profile-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.profile-pic {
+    width: 52px;
+    height: 52px;
+    border-radius: 16px;
+    object-fit: cover;
+}
+
+.profile-info h4 {
+    margin: 0 0 4px;
+    color: var(--theme-text);
+}
+
+.profile-info p {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--theme-text-muted);
+}
+
+.logout-btn,
+.login-signup-btn {
+    display: block;
+    text-align: center;
+    background: linear-gradient(135deg, var(--theme-accent), var(--theme-accent-strong));
+    color: #20160f;
+    padding: 10px 12px;
+    border-radius: 999px;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.icon-cart {
+    position: relative;
+    cursor: pointer;
+}
+
+.icon-cart span {
+    position: absolute;
+    top: -4px;
+    right: -2px;
+    background: linear-gradient(135deg, #d27b6d, #b74a35);
+    color: white;
+    font-size: 0.7em;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+}
+
+@media (max-width: 992px) {
+    header {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    nav {
+        order: 3;
+        width: 100%;
+        flex-wrap: wrap;
+        gap: 1rem 1.2rem;
+    }
+}
+
+@media (max-width: 640px) {
+    body {
+        padding-top: 112px;
+    }
+
+    header {
+        padding: 16px;
+    }
+
+    .logo {
+        font-size: 1.2rem;
+        letter-spacing: 0.18em;
+    }
+
+    nav a {
+        font-size: 0.68rem;
+    }
+}

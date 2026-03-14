@@ -1,0 +1,116 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order Confirmed - HAVENLYNE</title>
+  {% include "havenlyne/includes/theme_head.html" %}
+  <link rel="stylesheet" href="{% static 'css/theme-ui.css' %}">
+  <link rel="stylesheet" href="{% static 'css/global.css' %}">
+  <style>
+    .confirmation-shell { min-height: 100vh; display: grid; gap: 2rem; padding-bottom: 3rem; }
+    .confirmation-hero__panel, .confirmation-card, .order-summary-item { border: 1px solid var(--theme-border); box-shadow: var(--theme-shadow); }
+    .confirmation-hero__panel { width: min(var(--page-width), calc(100% - 2rem)); margin: 0 auto; border-radius: 34px; padding: clamp(1.6rem, 4vw, 2.5rem); background: linear-gradient(135deg, rgba(198, 154, 99, 0.16), rgba(255, 248, 240, 0.92)); }
+    html[data-theme="dark"] .confirmation-hero__panel { background: linear-gradient(135deg, rgba(223, 178, 120, 0.14), rgba(34, 28, 24, 0.92)); }
+    .confirmation-card { width: min(1040px, calc(100% - 2rem)); margin: 0 auto; border-radius: 32px; padding: clamp(1.4rem, 3vw, 2rem); background: linear-gradient(180deg, rgba(29, 22, 18, 0.98), rgba(20, 16, 13, 0.96)); color: #f8efe4; display: grid; gap: 1.4rem; }
+    html[data-theme="light"] .confirmation-card { background: linear-gradient(180deg, rgba(58, 40, 27, 0.98), rgba(39, 28, 21, 0.96)); }
+    .confirmation-top { display: grid; gap: 0.5rem; }
+    .confirmation-top h1 { color: #f7ede1; font-size: clamp(2.4rem, 6vw, 4.4rem); line-height: 0.94; }
+    .confirmation-top p, .confirmation-meta span, .confirmation-empty { color: #dac7b4; }
+    .confirmation-meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 0.9rem; }
+    .confirmation-meta article { padding: 1rem; border-radius: 22px; background: rgba(255, 249, 242, 0.08); border: 1px solid rgba(232, 214, 193, 0.12); }
+    .confirmation-meta strong { display: block; margin-bottom: 0.35rem; color: #f2c28e; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.12em; }
+    .confirmation-meta span { display: block; line-height: 1.7; }
+    .confirmation-products { display: grid; gap: 1rem; }
+    .confirmation-products h2 { color: #f7ede1; font-size: 1.5rem; }
+    .confirmation-products-grid { display: grid; gap: 0.9rem; }
+    .order-summary-item { display: grid; grid-template-columns: 88px minmax(0, 1fr) auto; gap: 1rem; align-items: center; padding: 0.9rem; border-radius: 24px; background: rgba(255, 249, 242, 0.1); }
+    .order-summary-item img { width: 88px; height: 88px; object-fit: cover; border-radius: 18px; }
+    .order-summary-item strong { display: block; color: #fff8f0; font-size: 1.05rem; margin-bottom: 0.2rem; }
+    .order-summary-item span { color: #dac7b4; display: block; }
+    .order-summary-price { text-align: right; color: #f2c28e; font-weight: 800; }
+    .confirmation-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .confirmation-actions a { min-width: 200px; }
+    @media (max-width: 700px) {
+      .order-summary-item { grid-template-columns: 72px 1fr; }
+      .order-summary-price { grid-column: 1 / -1; text-align: left; }
+      .order-summary-item img { width: 72px; height: 72px; }
+    }
+  </style>
+</head>
+<body>
+  {% include "havenlyne/includes/site_header.html" with active_page='collections' %}
+
+  <main class="confirmation-shell">
+    <section class="confirmation-hero page-hero">
+      <div class="confirmation-hero__panel">
+        <span class="eyebrow">Order Confirmed</span>
+        <h1 class="section-heading">Your HAVENLYNE order is confirmed and already being prepared.</h1>
+        <p class="section-copy">We have sent a matching confirmation email with your product details, payment information, and delivery address.</p>
+      </div>
+    </section>
+
+    <section class="confirmation-card">
+      {% if order_summary %}
+        <div class="confirmation-top">
+          <h1>Thank you for your purchase.</h1>
+          <p>Your order has been placed successfully and a confirmation has been sent to <strong>{{ order_summary.email }}</strong>.</p>
+        </div>
+
+        <div class="confirmation-meta">
+          <article>
+            <strong>Order ID</strong>
+            <span>{{ order_summary.order_number }}</span>
+          </article>
+          <article>
+            <strong>Total Amount</strong>
+            <span>Rs. {{ order_summary.total }}</span>
+          </article>
+          <article>
+            <strong>Payment Status</strong>
+            <span>{{ order_summary.payment_status }}</span>
+          </article>
+          <article>
+            <strong>Shipping Address</strong>
+            <span>{{ order_summary.shipping_address }}</span>
+          </article>
+        </div>
+
+        <div class="confirmation-products">
+          <h2>Purchased Items</h2>
+          <div class="confirmation-products-grid">
+            {% for item in order_summary.items %}
+              <article class="order-summary-item">
+                <img src="{{ item.image_url }}" alt="{{ item.name }}">
+                <div>
+                  <strong>{{ item.name }}</strong>
+                  <span>Quantity: {{ item.quantity }}</span>
+                  <span>Price: Rs. {{ item.price }}</span>
+                </div>
+                <div class="order-summary-price">Rs. {{ item.line_total }}</div>
+              </article>
+            {% endfor %}
+          </div>
+        </div>
+      {% else %}
+        <div class="confirmation-empty">
+          <h1>Order confirmed.</h1>
+          <p>We have sent the confirmation to <strong>{{ user.email }}</strong>.</p>
+        </div>
+      {% endif %}
+
+      <div class="confirmation-actions">
+        <a href="{% url 'orders' %}" class="premium-button">View Orders</a>
+        <a href="{% url 'home_html' %}" class="premium-button-secondary">Continue Shopping</a>
+      </div>
+    </section>
+  </main>
+
+  <script src="{% static 'js/theme-ui.js' %}"></script>
+  <script src="{% static 'js/global.js' %}"></script>
+  <script>
+    localStorage.removeItem("cart");
+  </script>
+</body>
+</html>

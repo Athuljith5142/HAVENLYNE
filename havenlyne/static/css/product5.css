@@ -1,0 +1,319 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    line-height: 1.6;
+    color: var(--theme-text);
+    background:
+      radial-gradient(circle at top left, rgba(212, 167, 106, 0.16), transparent 28%),
+      radial-gradient(circle at bottom right, rgba(143, 110, 75, 0.12), transparent 24%),
+      var(--theme-bg);
+    overflow-x: hidden;
+}
+
+.product-page {
+    display: grid;
+    gap: 1.8rem;
+    padding-bottom: 3rem;
+}
+
+.product-hero__panel {
+    display: grid;
+    gap: 1rem;
+    padding: clamp(1.6rem, 4vw, 2.5rem);
+    border-radius: 34px;
+    border: 1px solid var(--theme-border);
+    background: linear-gradient(135deg, rgba(198, 154, 99, 0.16), rgba(255, 248, 240, 0.92));
+    box-shadow: var(--theme-shadow);
+}
+
+html[data-theme="dark"] .product-hero__panel {
+    background: linear-gradient(135deg, rgba(223, 178, 120, 0.14), rgba(34, 28, 24, 0.92));
+}
+
+.product-stage {
+    position: relative;
+}
+
+.product-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+    gap: 1.5rem;
+    align-items: start;
+}
+
+.product-gallery,
+.product-info {
+    padding: 1.35rem;
+    border-radius: 32px;
+}
+
+.product-gallery {
+    position: sticky;
+    top: 7.4rem;
+}
+
+.main-image-container {
+    position: relative;
+    margin-bottom: 1rem;
+    border-radius: 26px;
+    overflow: hidden;
+    background: linear-gradient(135deg, rgba(244, 237, 228, 0.9), rgba(255, 251, 245, 0.78));
+    aspect-ratio: 4 / 4.2;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.4);
+}
+
+html[data-theme="dark"] .main-image-container {
+    background: linear-gradient(135deg, rgba(42, 34, 29, 0.92), rgba(28, 22, 18, 0.9));
+}
+
+.main-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.45s ease;
+}
+
+.main-image-container:hover .main-image {
+    transform: scale(1.05);
+}
+
+.storage-badge {
+    position: absolute;
+    top: 1.2rem;
+    right: 1.2rem;
+    padding: 0.65rem 0.95rem;
+    border-radius: 999px;
+    background: rgba(231, 191, 133, 0.96);
+    color: #20160f;
+    font-size: 0.76rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.zoom-overlay {
+    position: absolute;
+    inset: auto 1rem 1rem 1rem;
+    padding: 0.8rem 1rem;
+    border-radius: 18px;
+    background: rgba(24, 18, 14, 0.72);
+    color: #fff7ef;
+    text-align: center;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.24s ease, transform 0.24s ease;
+}
+
+.main-image-container:hover .zoom-overlay {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.thumbnail-gallery {
+    display: flex;
+    gap: 0.9rem;
+    overflow-x: auto;
+    padding-bottom: 0.15rem;
+}
+
+.thumbnail {
+    flex-shrink: 0;
+    width: 94px;
+    height: 94px;
+    padding: 0.25rem;
+    border-radius: 22px;
+    border: 1px solid var(--theme-border);
+    background: var(--theme-surface-strong);
+    cursor: pointer;
+    opacity: 0.72;
+    transition: transform 0.22s ease, opacity 0.22s ease, border-color 0.22s ease;
+}
+
+.thumbnail.active,
+.thumbnail:hover {
+    opacity: 1;
+    transform: translateY(-2px);
+    border-color: var(--theme-accent);
+}
+
+.thumbnail img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 18px;
+}
+
+.product-info {
+    display: grid;
+    gap: 1.25rem;
+    align-content: start;
+}
+
+.product-header {
+    display: grid;
+    gap: 0.8rem;
+}
+
+.product-kicker {
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    font-size: 0.76rem;
+    color: var(--theme-text-muted);
+}
+
+.product-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 5vw, 4.4rem);
+    line-height: 0.92;
+    letter-spacing: -0.02em;
+    color: var(--theme-text);
+}
+
+.product-price {
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 800;
+    color: var(--theme-accent-strong);
+}
+
+.product-description {
+    color: var(--theme-text-muted);
+    line-height: 1.8;
+    font-size: 1rem;
+}
+
+.tech-highlight {
+    display: grid;
+    gap: 0.8rem;
+    padding: 1.35rem;
+    border-radius: 26px;
+    background: linear-gradient(135deg, var(--theme-accent), var(--theme-accent-strong));
+    color: #20160f;
+    box-shadow: 0 18px 34px rgba(146, 104, 59, 0.18);
+}
+
+.tech-highlight h4 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    font-size: 1.15rem;
+}
+
+.features-section {
+    display: grid;
+    gap: 1rem;
+}
+
+.features-heading {
+    display: grid;
+    gap: 0.45rem;
+}
+
+.features-heading h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    line-height: 1;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.9rem;
+}
+
+.feature-item {
+    padding: 1rem 1.1rem;
+    border-radius: 18px;
+    border: 1px solid var(--theme-border);
+    background: var(--theme-surface-strong);
+    min-height: 74px;
+    display: flex;
+    align-items: center;
+}
+
+.feature-text {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--theme-text);
+}
+
+.product-assurance {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.85rem;
+}
+
+.product-assurance article {
+    padding: 1rem;
+    border-radius: 20px;
+    border: 1px solid var(--theme-border);
+    background: var(--theme-surface-strong);
+    display: grid;
+    gap: 0.35rem;
+}
+
+.product-assurance strong {
+    font-size: 0.95rem;
+}
+
+.product-assurance span {
+    font-size: 0.86rem;
+    color: var(--theme-text-muted);
+    line-height: 1.65;
+}
+
+.action-buttons {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin-top: 0.5rem;
+}
+
+.product-action-form,
+.product-action-form button,
+.product-action-button {
+    width: 100%;
+}
+
+.product-action-button {
+    min-height: 56px;
+}
+
+@media (max-width: 1080px) {
+    .product-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .product-gallery {
+        position: static;
+    }
+}
+
+@media (max-width: 760px) {
+    .features-grid,
+    .product-assurance,
+    .action-buttons {
+        grid-template-columns: 1fr;
+    }
+
+    .product-gallery,
+    .product-info,
+    .product-hero__panel {
+        padding: 1.1rem;
+        border-radius: 24px;
+    }
+
+    .thumbnail {
+        width: 82px;
+        height: 82px;
+    }
+
+    .main-image-container {
+        aspect-ratio: 4 / 4.4;
+    }
+}

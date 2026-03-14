@@ -1,0 +1,144 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg-page: radial-gradient(circle at top left, rgba(198, 154, 99, 0.24), transparent 28%), linear-gradient(135deg, #f6efe7 0%, #eadbc8 48%, #d5bea3 100%);
+  --bg-card: rgba(255, 251, 245, 0.78);
+  --primary: #c69a63;
+  --accent: #9a6a3b;
+  --text-main: #251912;
+  --text-muted: #6b5848;
+  --radius: 24px;
+}
+
+body {
+  background: var(--bg-page);
+  font-family: 'Manrope', sans-serif;
+  color: var(--text-main);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  margin: 0;
+}
+
+.auth-shell {
+  width: 100%;
+  padding: 32px 16px;
+}
+
+.container {
+  background-color: var(--bg-card);
+  padding: 44px 36px;
+  border-radius: var(--radius);
+  border: 1px solid rgba(117, 88, 58, 0.14);
+  box-shadow: 0 24px 60px rgba(45, 31, 18, 0.18);
+  backdrop-filter: blur(14px);
+  max-width: 480px;
+  width: 92%;
+  animation: fadeIn 0.6s ease;
+}
+
+h2, h3 {
+  text-align: center;
+  color: var(--text-main);
+  margin-bottom: 15px;
+  font-weight: 700;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 6vw, 2.7rem);
+}
+
+p {
+  color: var(--text-muted);
+  text-align: center;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+form {
+  margin-top: 22px;
+}
+
+input[type="email"],
+input[type="password"],
+input[type="text"],
+form p input {
+  width: 100%;
+  padding: 13px 14px;
+  margin-bottom: 15px;
+  border: 1px solid rgba(117, 88, 58, 0.14);
+  border-radius: 18px;
+  background-color: rgba(255, 255, 255, 0.72);
+  color: var(--text-main);
+  font-size: 15px;
+  outline: none;
+  transition: border-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+  box-sizing: border-box;
+}
+
+input:focus {
+  border-color: var(--primary);
+  transform: translateY(-1px);
+  box-shadow: 0 0 0 4px rgba(198, 154, 99, 0.12);
+}
+
+button {
+  width: 100%;
+  padding: 13px;
+  border: none;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #20160f;
+  cursor: pointer;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  transition: all 0.3s ease;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px rgba(154, 106, 59, 0.22);
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+.success-message,
+.error-message {
+  padding: 12px 15px;
+  border-radius: 18px;
+  margin-bottom: 15px;
+}
+
+.success-message {
+  background-color: rgba(108, 155, 119, 0.12);
+  border-left: 4px solid #6c9b77;
+}
+
+.error-message {
+  background-color: rgba(184, 95, 76, 0.12);
+  border-left: 4px solid #b85f4c;
+}
+
+.back-link {
+  display: inline-flex;
+  margin-bottom: 18px;
+  font-size: 14px;
+}
+
+.center-link {
+  display: flex;
+  justify-content: center;
+  margin-top: 18px;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}

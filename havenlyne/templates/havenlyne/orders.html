@@ -1,0 +1,99 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Orders - HAVENLYNE</title>
+  {% include "havenlyne/includes/theme_head.html" %}
+  <link rel="stylesheet" href="{% static 'css/theme-ui.css' %}">
+  <link rel="stylesheet" href="{% static 'css/global.css' %}">
+  <style>
+    .orders-shell { display:grid; gap:2rem; padding-bottom:4rem; }
+    .orders-hero { padding-top:0.5rem; }
+    .orders-hero__panel, .order-card, .empty-state { border:1px solid var(--theme-border); background:var(--theme-surface); box-shadow:var(--theme-shadow); }
+    .orders-hero__panel { border-radius:32px; padding:clamp(1.5rem, 4vw, 2.4rem); }
+    .orders-grid { width:min(var(--page-width), calc(100% - 2rem)); margin:0 auto; display:grid; gap:1rem; }
+    .order-card { border-radius:28px; padding:1.4rem; display:grid; gap:0.95rem; }
+    .order-card h3 { font-size:2rem; }
+    .order-meta { display:flex; flex-wrap:wrap; gap:0.85rem 1.2rem; color:var(--theme-text-muted); }
+    .order-items { display:grid; gap:0.7rem; }
+    .order-item { display:grid; grid-template-columns:72px minmax(0, 1fr) auto; gap:1rem; align-items:center; padding:0.85rem 1rem; border-radius:18px; background:var(--theme-surface-strong); border:1px solid var(--theme-border); }
+    .order-item img { width:72px; height:72px; object-fit:cover; border-radius:14px; }
+    .order-item__meta { display:grid; gap:0.2rem; }
+    .order-item__meta span { color:var(--theme-text-muted); }
+    .order-item__price { text-align:right; }
+    .order-item__price strong { display:block; }
+    .empty-state { width:min(var(--page-width), calc(100% - 2rem)); margin:0 auto; border-radius:28px; padding:2rem; display:grid; gap:1rem; }
+    @media (max-width: 640px) {
+      .order-item { grid-template-columns:72px 1fr; }
+      .order-item__price { grid-column:1 / -1; text-align:left; }
+    }
+  </style>
+</head>
+<body>
+  {% include "havenlyne/includes/site_header.html" with active_page='collections' %}
+
+  <main class="orders-shell">
+    <section class="orders-hero page-hero">
+      <div class="site-shell orders-hero__panel">
+        <span class="eyebrow">Your account</span>
+        <h1 class="section-heading">Track every HAVENLYNE order in one place.</h1>
+      </div>
+    </section>
+
+    {% if orders %}
+      <section class="orders-grid">
+        {% for order in orders %}
+          <article class="order-card">
+            <h3>Order {{ order.order_number }}</h3>
+            <div class="order-meta">
+              <span>Payment method: {{ order.payment_method }}</span>
+              <span>Payment status: {{ order.payment_status }}</span>
+              <span>Order status: {{ order.order_status }}</span>
+              <span>Total: Rs. {{ order.total_amount|floatformat:2 }}</span>
+              <span>Ordered: {{ order.ordered_at|date:"M d, Y - h:i A" }}</span>
+            </div>
+            <div class="order-meta">
+              <span>Delivery address: {{ order.shipping_address }}</span>
+            </div>
+            <div class="order-items">
+              {% for item in order.items %}
+                <div class="order-item">
+                  {% if item.image_url %}
+                    <img src="{{ item.image_url }}" alt="{{ item.name }}">
+                  {% else %}
+                    <img src="{% static 'images/profile.webp' %}" alt="{{ item.name }}">
+                  {% endif %}
+                  <div class="order-item__meta">
+                    <strong>{{ item.name }}</strong>
+                    <span>Quantity: {{ item.quantity }}</span>
+                    <span>Price: Rs. {{ item.price|floatformat:2 }}</span>
+                  </div>
+                  <div class="order-item__price">
+                    <strong>Rs. {{ item.line_total|floatformat:2 }}</strong>
+                  </div>
+                </div>
+              {% endfor %}
+            </div>
+          </article>
+        {% endfor %}
+      </section>
+    {% else %}
+      <div class="empty-state">
+        <h3>No orders yet.</h3>
+        <p>Your completed purchases will appear here once you place an order.</p>
+        <a href="{% url 'product_html' %}" class="premium-button">Start Shopping</a>
+      </div>
+    {% endif %}
+  </main>
+
+  <footer class="simple-footer">
+    <span>Need something new for your next refresh? Continue shopping from the latest collections.</span>
+    <a href="{% url 'product_html' %}">Explore collections</a>
+  </footer>
+
+  <script src="{% static 'js/theme-ui.js' %}"></script>
+  <script src="{% static 'js/global.js' %}"></script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+{% load static %}
+<header class="site-header" data-site-header>
+  <div class="site-header__inner">
+    <a class="site-logo" href="{% url 'home_html' %}" aria-label="HAVENLYNE home">
+      <span class="site-logo__mark site-logo__mark--light"></span>
+      <span class="site-logo__mark site-logo__mark--dark"></span>
+      <span class="site-logo__text site-logo__text--light">HAVENLYNE</span>
+      <span class="site-logo__text site-logo__text--dark">HAVENLYNE</span>
+    </a>
+
+    <button
+      class="site-nav-toggle"
+      type="button"
+      data-nav-toggle
+      aria-expanded="false"
+      aria-controls="site-navigation"
+      aria-label="Toggle navigation"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav class="site-nav" id="site-navigation" data-site-nav>
+      <a href="{% url 'home_html' %}" class="{% if active_page == 'home' %}is-active{% endif %}">Home</a>
+      <a href="{% url 'product_html' %}" class="{% if active_page == 'collections' %}is-active{% endif %}">Collections</a>
+      <a href="{% url 'about_html' %}" class="{% if active_page == 'about' %}is-active{% endif %}">About</a>
+      <a href="{% url 'ai_html' %}" class="{% if active_page == 'recommendation' %}is-active{% endif %}">Recommendation</a>
+    </nav>
+
+    <div class="site-actions">
+      {% include "havenlyne/includes/theme_toggle.html" %}
+
+      <button class="cart-link icon-cart" id="cartToggle" type="button" aria-label="Open cart">
+        <img src="{% static 'images/shopping-cart.svg' %}" alt="" class="nav-icon-image cart-icon-image" />
+        <span class="cart-count" data-cart-count>{{ cart_total_quantity|default:0 }}</span>
+      </button>
+
+      <div class="account-menu" data-account-menu>
+        <button class="account-trigger" id="profileToggle" type="button" data-account-trigger aria-expanded="false" aria-label="Open account menu">
+          {% if user.is_authenticated and user.profile.image %}
+            <img src="{{ user.profile.image.url }}" alt="{{ user.get_full_name|default:user.username }}">
+          {% else %}
+            <img src="{% static 'images/user.svg' %}" alt="" class="nav-icon-image account-fallback-icon" />
+          {% endif %}
+        </button>
+
+        <div class="account-dropdown profile-card" id="profileCard" data-account-dropdown>
+          <div class="account-summary">
+            {% if user.is_authenticated and user.profile.image %}
+              <img src="{{ user.profile.image.url }}" class="account-avatar" alt="{{ user.get_full_name|default:user.username }}">
+            {% else %}
+              <img src="{% static 'images/profile.webp' %}" class="account-avatar" alt="" />
+            {% endif %}
+            <div>
+              {% if user.is_authenticated %}
+                <strong>{{ user.first_name|default:user.username|default:'HAVENLYNE Member' }}</strong>
+                <span class="account-email">{{ user.email|default:'Signed in' }}</span>
+              {% else %}
+                <strong>Welcome to HAVENLYNE</strong>
+                <span>Sign in to save your favorites</span>
+              {% endif %}
+            </div>
+          </div>
+
+          <div class="account-links">
+            {% if user.is_authenticated %}
+              <form action="{% url 'update_profile' %}" method="post" enctype="multipart/form-data" class="account-avatar-form">
+                {% csrf_token %}
+                <label class="account-upload-label" for="profileImageInput">Update profile picture</label>
+                <input id="profileImageInput" type="file" name="profile_image" accept="image/*">
+                <button type="submit" class="account-link--primary">Save picture</button>
+              </form>
+              <a href="{% url 'orders' %}">My Orders</a>
+              <a href="{% url 'cart' %}">My Cart</a>
+              <a href="{% url 'logout' %}" class="account-link--primary">Logout</a>
+            {% else %}
+              <a href="{% url 'index_html' %}" class="login-signup-btn">Login / Sign Up</a>
+              <a href="{% url 'cart' %}">My Cart</a>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>

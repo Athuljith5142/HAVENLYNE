@@ -1,0 +1,89 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Cart - HAVENLYNE</title>
+  {% include "havenlyne/includes/theme_head.html" %}
+  <link rel="stylesheet" href="{% static 'css/theme-ui.css' %}">
+  <link rel="stylesheet" href="{% static 'css/global.css' %}">
+  <link rel="stylesheet" href="{% static 'css/cart-page.css' %}">
+</head>
+<body>
+  {% include "havenlyne/includes/site_header.html" with active_page='collections' %}
+
+  <main class="page-shell page-shell--cart">
+    <section class="cart-hero page-hero">
+      <div class="site-shell cart-hero__content">
+        <div>
+          <span class="eyebrow">Shopping cart</span>
+          <h1 class="section-heading">A clearer, faster checkout journey.</h1>
+          <p>Review quantities, confirm totals, and move to checkout with a layout that stays readable on desktop, tablet, and mobile.</p>
+        </div>
+        <a href="{% url 'product_html' %}" class="premium-button-secondary">Continue Shopping</a>
+      </div>
+    </section>
+
+    <section class="site-shell cart-layout">
+      <section class="cart-panel">
+        <h2>Your selections</h2>
+        {% if cart_items %}
+          <div class="cart-list">
+            {% for item in cart_items %}
+              <article class="cart-item-row">
+                <div>
+                  {% if item.product.image %}
+                    <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}">
+                  {% endif %}
+                </div>
+                <div class="cart-item-meta">
+                  <h3>{{ item.product.name }}</h3>
+                  <p>{{ item.product.description|truncatechars:130 }}</p>
+                  <span class="cart-item-price">Rs. {{ item.product.price }} each</span>
+                  <div class="cart-actions-row">
+                    <a class="qty-link" href="{% url 'decrement_cart_item' item.product.id %}">-</a>
+                    <span class="qty-chip">Qty {{ item.quantity }}</span>
+                    <a class="qty-link" href="{% url 'increment_cart_item' item.product.id %}">+</a>
+                    <a class="remove-link" href="{% url 'remove_from_cart' item.product.id %}">Remove</a>
+                  </div>
+                </div>
+                <div class="item-total">Rs. {{ item.total_price|floatformat:2 }}</div>
+              </article>
+            {% endfor %}
+          </div>
+        {% else %}
+          <div class="empty-cart">
+            <h3>Your cart is empty.</h3>
+            <p>Add a few pieces to start building your HAVENLYNE room story.</p>
+            <a class="premium-button" href="{% url 'product_html' %}">Browse Products</a>
+          </div>
+        {% endif %}
+      </section>
+
+      <aside class="summary-panel">
+        <h2>Order summary</h2>
+        <div class="summary-rows">
+          <div class="summary-row"><span>Subtotal</span><strong>Rs. {{ subtotal|floatformat:2 }}</strong></div>
+          <div class="summary-row"><span>Shipping</span><strong>Rs. {{ shipping|floatformat:2 }}</strong></div>
+          <div class="summary-row"><span>Tax</span><strong>Rs. {{ tax|floatformat:2 }}</strong></div>
+        </div>
+        <div class="summary-total"><span>Total</span><strong>Rs. {{ total|floatformat:2 }}</strong></div>
+        {% if cart_items %}
+          <a class="premium-button" style="width:100%; margin-top:1.2rem;" href="{% url 'checkout_html' %}">Proceed to Checkout</a>
+        {% endif %}
+        <div class="summary-note">Secure totals, responsive layout, and quick quantity controls designed for a cleaner e-commerce flow.</div>
+        <a class="cart-link-inline" style="margin-top:1rem;" href="{% url 'orders' %}">View My Orders</a>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="simple-footer">
+    <span>Need more inspiration before you check out? Explore recommendations or continue browsing the collection.</span>
+    <a href="{% url 'ai_html' %}">Open Recommendations</a>
+  </footer>
+
+  <script src="{% static 'js/theme-ui.js' %}"></script>
+  <script src="{% static 'js/global.js' %}"></script>
+</body>
+</html>
