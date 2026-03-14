@@ -221,15 +221,6 @@ Contributions and improvements can be made by extending the system with addition
 
 ---
 
-# 👨‍💻 Author
-
-**Athuljith M A**
-
-GitHub:
-https://github.com/Athuljith5142
-
----
-
 # 📚 Academic Note
 
 This project was created as a **study project to demonstrate Django-based e-commerce development**, including authentication, product management, shopping cart functionality, and AI-powered recommendations.
