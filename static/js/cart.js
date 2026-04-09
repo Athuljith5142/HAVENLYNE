@@ -10,7 +10,6 @@ document.addEventListener("DOMContentLoaded", function () {
     let cart = Array.isArray(window.__INITIAL_CART__)
         ? [...window.__INITIAL_CART__]
         : JSON.parse(localStorage.getItem(cartStorageKey) || "[]");
-
     function getCookie(name) {
         let cookieValue = null;
         if (!document.cookie) {
