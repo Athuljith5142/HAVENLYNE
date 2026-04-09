@@ -32,16 +32,24 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY', 'django-insecure-@8wnhupd52nj)ma&gg14ulga+z*c950#mivt3r0gj2*8950dkw')
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = env_flag("DJANGO_DEBUG", True)
+DEBUG = env_flag("DJANGO_DEBUG", False)
 
-default_hosts = ['127.0.0.1', 'localhost', 'testserver', '.vercel.app']
+default_hosts = ['127.0.0.1', 'localhost', 'testserver', '.vercel.app', '.onrender.com']
+render_hostname = os.environ.get("RENDER_EXTERNAL_HOSTNAME", "").strip()
+allowed_hosts = set(default_hosts)
+if render_hostname:
+    allowed_hosts.add(render_hostname)
 ALLOWED_HOSTS = [
-    host.strip() for host in os.environ.get("DJANGO_ALLOWED_HOSTS", ",".join(default_hosts)).split(",") if host.strip()
+    host.strip() for host in os.environ.get("DJANGO_ALLOWED_HOSTS", ",".join(sorted(allowed_hosts))).split(",") if host.strip()
 ]
+
+default_csrf_origins = ["https://*.vercel.app", "https://*.onrender.com"]
+if render_hostname:
+    default_csrf_origins.append(f"https://{render_hostname}")
 CSRF_TRUSTED_ORIGINS = [
     origin.strip() for origin in os.environ.get(
         "DJANGO_CSRF_TRUSTED_ORIGINS",
-        "https://*.vercel.app"
+        ",".join(default_csrf_origins)
     ).split(",") if origin.strip()
 ]
 
