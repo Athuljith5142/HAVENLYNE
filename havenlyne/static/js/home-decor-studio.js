@@ -7,6 +7,7 @@ const previewImg = document.getElementById("previewImg");
 const uploadText = document.getElementById("uploadText");
 
 let uploadedImageBase64 = null;
+const aiRecommendUrl = "/ai/recommend/";
 const predefinedProducts = [
     { name: "Magnetic Levitating Planters", tags: "Gadget, Modern", Image: STATIC_URL + "images/MagneticLevitatingPlanters.webp" },
     { name: "Modular Touch LED Wall Lights", tags: "Lighting, Modern", Image: STATIC_URL + "images/ModularTouchLEDWallLights.webp" },
@@ -15,16 +16,7 @@ const predefinedProducts = [
     { name: "Luxury Weighted Blanket with Cooling Fabric", tags: "Textile, Cozy", Image: STATIC_URL + "images/LuxuryWeightedBlanket.webp" },
     { name: "Hidden Storage Wall Art", tags: "Art, Storage", Image: STATIC_URL + "images/hiddenstorage.webp" }
 ];
-const apiKey = "AIzaSyBGW4MGpANnrv52ujbmAElDRA6zkHHJLk8";
-
-const preferredModels = [
-    "gemini-2.5-flash", 
-    "gemini-2.5-flash-lite", 
-    "gemini-2.5-pro", 
-    "gemini-pro-latest"
-];  
-
-async function fetchWithBackoff(url, options, retries = 0, modelIndex = 0) {
+async function fetchWithBackoff(url, options, retries = 0) {
     try {
         const response = await fetch(url, options);
         if (!response.ok) {
@@ -33,44 +25,17 @@ async function fetchWithBackoff(url, options, retries = 0, modelIndex = 0) {
                     const delay = Math.pow(2, retries) * 1000;
                     console.warn(`429 rate limit. Retrying in ${delay / 1000}s...`);
                     await new Promise(res => setTimeout(res, delay));
-                    return fetchWithBackoff(url, options, retries + 1, modelIndex);
-                }
-                if (modelIndex + 1 < preferredModels.length) {
-                    console.warn(`Switching to fallback model: ${preferredModels[modelIndex + 1]}`);
-                    const newModel = preferredModels[modelIndex + 1];
-                    const newUrl = url.replace(/models\/[^:]+/, `models/${newModel}`);
-                    return fetchWithBackoff(newUrl, options, 0, modelIndex + 1);
+                    return fetchWithBackoff(url, options, retries + 1);
                 }
             }
             const errorBody = await response.json().catch(() => ({}));
             console.error("API Error Response:", errorBody);
-            throw new Error(`API error: ${response.statusText}`);
+            throw new Error(errorBody.error || `API error: ${response.statusText}`);
         }
         return response.json();
     } catch (error) {
         console.error("Fetch failed:", error);
         throw error;
-    }
-}
-
-async function getAvailableModel() {
-    try {
-        const listUrl = `https://generativelanguage.googleapis.com/v1beta/models?key=${apiKey}`;
-        const modelsResp = await fetchWithBackoff(listUrl, { method: "GET" }, 0);
-        const models = modelsResp.models || [];
-        console.log("Available models:", models.map(m => m.name));
-
-        for (const pref of preferredModels) {
-            const match = models.find(m => m.name.includes(pref));
-            if (match) return match.name.replace("models/", "");
-        }
-        const geminiModel = models.find(m => m.name.includes("gemini"));
-        if (geminiModel) return geminiModel.name.replace("models/", "");
-
-        throw new Error("No Gemini model available for this project.");
-    } catch (err) {
-        console.error("Failed to fetch models:", err);
-        throw err;
     }
 }
 
@@ -114,34 +79,16 @@ analyzeBtn.addEventListener("click", async () => {
     recommendationsDiv.innerHTML = "<p class='loading'>Analyzing image...</p>";
 
     try {
-        const model = await getAvailableModel();
-        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
-        const productList = predefinedProducts.map(p => p.name).join(", ");
-
-        const body = {
-            contents: [{
-                parts: [
-                    { 
-                        text: `Based on the style and color palette of the room in the image, recommend four different items from this list: ${productList}. 
-                        Do not explain your choices. Just respond with a comma-separated list of the three item names.` 
-                    },
-                    {
-                        inline_data: {
-                            mime_type: "image/jpeg",
-                            data: uploadedImageBase64
-                        }
-                    }
-                ]
-            }]
-        };
-
-        const result = await fetchWithBackoff(apiUrl, {
+        const result = await fetchWithBackoff(aiRecommendUrl, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(body)
+            body: JSON.stringify({
+                image: uploadedImageBase64,
+                products: predefinedProducts.map(product => product.name)
+            })
         });
 
-        const candidates = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+        const candidates = result?.text;
 
         if (candidates) {
             const recommendedNames = candidates

@@ -211,3 +211,4 @@ DEFAULT_FROM_EMAIL = EMAIL_HOST_USER if not DEBUG else 'noreply@havenlyne.local'
 RAZORPAY_KEY_ID = os.environ.get("RAZORPAY_KEY_ID", "")
 RAZORPAY_KEY_SECRET = os.environ.get("RAZORPAY_KEY_SECRET", "")
 RAZORPAY_CURRENCY = os.environ.get("RAZORPAY_CURRENCY", "INR")
+GEMINI_API_KEY = os.environ.get("DJANGO_GEMINI_API_KEY", "")

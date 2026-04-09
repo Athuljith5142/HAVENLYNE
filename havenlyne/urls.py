@@ -40,6 +40,7 @@ urlpatterns = [
     path('orders/', views.orders, name='orders'),
     path('profile/update/', views.update_profile, name='update_profile'),
     path('payments/razorpay/order/', views.create_razorpay_order, name='create_razorpay_order'),
+    path('ai/recommend/', views.ai_recommendations, name='ai_recommendations'),
 
     path('logout/', views.logout_user, name='logout'),
 

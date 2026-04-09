@@ -5,6 +5,7 @@ from django.contrib import messages
 from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.decorators import login_required
 from django.views.decorators.cache import cache_control
+from django.views.decorators.csrf import csrf_exempt
 from django.core.mail import send_mail
 from django.core.mail import EmailMultiAlternatives
 from django.conf import settings
@@ -22,6 +23,7 @@ from .models import ContactMessage
 import requests
 import hmac
 import hashlib
+import json
 from collections import OrderedDict
 
 def _decimal_to_float(value):
@@ -391,6 +393,90 @@ def product_view(request, id):
 @cache_control(no_cache=True, must_revalidate=True, no_store=True)
 def ai(request):
     return render(request, 'havenlyne/ai.html', {'products': Product.objects.all()})
+
+
+@login_required
+@csrf_exempt
+def ai_recommendations(request):
+    if request.method != "POST":
+        return JsonResponse({"error": "Invalid method."}, status=405)
+
+    if not settings.GEMINI_API_KEY:
+        return JsonResponse({"error": "AI recommendations are not configured."}, status=500)
+
+    try:
+        payload = json.loads(request.body)
+    except json.JSONDecodeError:
+        return JsonResponse({"error": "Invalid JSON payload."}, status=400)
+
+    image_data = payload.get("image")
+    product_names = payload.get("products", [])
+
+    if not image_data or not isinstance(product_names, list) or not product_names:
+        return JsonResponse({"error": "Image and product list are required."}, status=400)
+
+    prompt = (
+        "Based on the style and color palette of the room in the image, "
+        f"recommend four different items from this list: {', '.join(product_names)}. "
+        "Do not explain your choices. Just respond with a comma-separated list of the item names."
+    )
+
+    model_names = [
+        "gemini-2.5-flash",
+        "gemini-2.5-flash-lite",
+        "gemini-2.5-pro",
+        "gemini-pro-latest",
+    ]
+    base_url = "https://generativelanguage.googleapis.com/v1beta/models"
+    headers = {"Content-Type": "application/json"}
+    request_body = {
+        "contents": [
+            {
+                "parts": [
+                    {"text": prompt},
+                    {
+                        "inline_data": {
+                            "mime_type": "image/jpeg",
+                            "data": image_data,
+                        }
+                    },
+                ]
+            }
+        ]
+    }
+
+    last_error = None
+
+    for model_name in model_names:
+        try:
+            response = requests.post(
+                f"{base_url}/{model_name}:generateContent",
+                params={"key": settings.GEMINI_API_KEY},
+                headers=headers,
+                json=request_body,
+                timeout=30,
+            )
+        except requests.RequestException as exc:
+            last_error = str(exc)
+            continue
+
+        if response.ok:
+            result = response.json()
+            text = result.get("candidates", [{}])[0].get("content", {}).get("parts", [{}])[0].get("text", "")
+            return JsonResponse({"text": text})
+
+        if response.status_code not in {404, 429}:
+            error_payload = response.json() if response.headers.get("Content-Type", "").startswith("application/json") else {}
+            return JsonResponse(
+                {
+                    "error": error_payload.get("error", {}).get("message", "AI request failed.")
+                },
+                status=response.status_code,
+            )
+
+        last_error = response.text
+
+    return JsonResponse({"error": last_error or "Unable to generate recommendations."}, status=502)
 @login_required 
 @cache_control(no_cache=True, must_revalidate=True, no_store=True)
 def about(request):
@@ -612,8 +698,6 @@ def contact_submit(request):
     return redirect('home_html')
 
 
-from django.views.decorators.csrf import csrf_exempt
-import json
 
 @login_required
 @csrf_exempt
