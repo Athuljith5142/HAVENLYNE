@@ -31,8 +31,12 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # SECURITY WARNING: keep the secret key used in production secret!
 SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY', 'django-insecure-@8wnhupd52nj)ma&gg14ulga+z*c950#mivt3r0gj2*8950dkw')
 
+IS_RENDER = bool(os.environ.get("RENDER"))
+IS_VERCEL = bool(os.environ.get("VERCEL"))
+IS_HOSTED = IS_RENDER or IS_VERCEL
+
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = env_flag("DJANGO_DEBUG", False)
+DEBUG = env_flag("DJANGO_DEBUG", not IS_HOSTED)
 
 default_hosts = ['127.0.0.1', 'localhost', 'testserver', '.vercel.app', '.onrender.com']
 render_hostname = os.environ.get("RENDER_EXTERNAL_HOSTNAME", "").strip()
@@ -171,12 +175,12 @@ MEDIA_URL = '/media/'
 MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
 
 SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
-SESSION_COOKIE_SECURE = not DEBUG
-CSRF_COOKIE_SECURE = not DEBUG
-SECURE_SSL_REDIRECT = env_flag("DJANGO_SECURE_SSL_REDIRECT", not DEBUG)
-SECURE_HSTS_SECONDS = 31536000 if not DEBUG else 0
-SECURE_HSTS_INCLUDE_SUBDOMAINS = not DEBUG
-SECURE_HSTS_PRELOAD = not DEBUG
+SESSION_COOKIE_SECURE = env_flag("DJANGO_SESSION_COOKIE_SECURE", IS_HOSTED)
+CSRF_COOKIE_SECURE = env_flag("DJANGO_CSRF_COOKIE_SECURE", IS_HOSTED)
+SECURE_SSL_REDIRECT = env_flag("DJANGO_SECURE_SSL_REDIRECT", IS_HOSTED)
+SECURE_HSTS_SECONDS = 31536000 if IS_HOSTED else 0
+SECURE_HSTS_INCLUDE_SUBDOMAINS = IS_HOSTED
+SECURE_HSTS_PRELOAD = IS_HOSTED
 
 
 LOGIN_URL = 'login'
