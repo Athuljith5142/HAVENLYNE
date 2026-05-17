@@ -1,7 +1,9 @@
 # HAVENLYNE
 
-HAVENLYNE is a Django-based home décor e-commerce platform.  
-It lets users browse products, get AI-based décor suggestions from a room image, manage a cart, and place orders.
+<p align="justify">
+HAVENLYNE is a Django-based home décor e-commerce platform designed to provide users with a modern and interactive shopping experience. 
+The platform enables users to browse home décor products, receive AI-powered décor recommendations using room images, manage shopping carts, and place orders seamlessly.
+</p>
 
 ## Features
 
