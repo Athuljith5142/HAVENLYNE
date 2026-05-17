@@ -1,226 +1,73 @@
-# 🏡 HAVENLYNE – AI Powered Home Decor E-Commerce Platform
-
-HAVENLYNE is a **Django-based home décor e-commerce platform** developed as an academic project.
-The system allows users to explore décor products, receive AI-based recommendations, manage a shopping cart, and place orders through a modern and interactive interface.
-
-The project demonstrates the implementation of **full-stack web development using Django, HTML, CSS, and JavaScript**.
-
----
-
-# ✨ Features
-
-## 👤 User Features
-
-* User Registration and Login
-* Email Verification System
-* Profile Management with Profile Image
-* Light Mode / Dark Mode Theme
-* Product Browsing and Collections
-* Product Detail Page
-* Add to Cart / Remove from Cart
-* Dynamic Cart Sidebar
-* Checkout System
-* Order Confirmation Page
-* Email Notification after Order
-* Order History Tracking
-
----
-
-## 🛒 E-Commerce Functionalities
-
-* Product Catalog
-* Product Categories
-* Cart Management
-* Quantity Update in Cart
-* Order Summary
-* Order Confirmation
-* Order History for Users
-
----
-
-## 🤖 AI Recommendation Feature
-
-The system includes an **AI-based recommendation module** where users can upload a picture of their room to receive decor suggestions.
-
-Features include:
-
-* Room image upload
-* AI-based decor suggestions
-* Recommended decor products
-
----
-
-# 🛠 Admin Dashboard
-
-The admin panel allows administrators to manage the entire platform.
-
-Admin functionalities include:
-
-* Add / Edit / Delete Products
-* Manage Categories
-* View Orders
-* Track Order Status
-* Manage Users
-* View Product Inventory
-
-The admin interface is enhanced using **Django Unfold** for a modern dashboard design.
-
----
-
-# 🧰 Technology Stack
-
-## Backend
-
-* Python
-* Django 5.2.6
-* Django ORM
-
-## Frontend
-
-* HTML
-* CSS
-* JavaScript
-
-## Database
-
-* SQLite
-
-## Additional Libraries
-
-* Pillow (Image Handling)
-* Django Unfold (Admin UI)
-* OpenAI Integration (AI Recommendation)
-
----
-
-# 📂 Project Structure
-
-```id="3ykrib"
-HAVENLYNE
-│
-├── crm1/                 # Django project configuration
-│   ├── settings.py
-│   ├── urls.py
-│   ├── wsgi.py
-│   └── asgi.py
-│
-├── havenlyne/            # Main application
-│   ├── models.py
-│   ├── views.py
-│   ├── urls.py
-│   ├── templates/
-│   └── migrations/
-│
-├── customadmin/          # Custom admin dashboard
-│
-├── static/               # Static files
-│   ├── css/
-│   ├── js/
-│   └── images/
-│
-├── media/                # Uploaded images
-│
-├── requirements.txt
-└── manage.py
-```
-
----
-
-# ⚙️ Installation Guide
-
-## 1️⃣ Clone the Repository
-
-```bash id="nhk4cu"
-git clone https://github.com/Athuljith5142/HAVENLYNE-2.0.git
-cd HAVENLYNE-2.0
-```
-
----
-
-## 2️⃣ Create Virtual Environment
-
-```bash id="bqz5pe"
-python -m venv venv
-```
-
-Activate the environment.
-
-Windows:
-
-```id="wlpwbr"
-venv\Scripts\activate
-```
-
-Mac/Linux:
-
-```id="1m53wt"
-source venv/bin/activate
-```
-
----
-
-## 3️⃣ Install Dependencies
-
-```bash id="phavsp"
-pip install -r requirements.txt
-```
-
----
-
-## 4️⃣ Apply Migrations
-
-```bash id="j9oowr"
-python manage.py migrate
-```
-
----
-
-## 5️⃣ Create Admin User
-
-```bash id="t2y8do"
-python manage.py createsuperuser
-```
-
----
-
-## 6️⃣ Run Development Server
-
-```bash id="ojp4gh"
-python manage.py runserver
-```
-
-Open the website:
-
-```id="u8a23n"
-http://127.0.0.1:8000
-```
-
-Admin panel:
-
-```id="ntm7ub"
-http://127.0.0.1:8000/admin
-```
-
----
-
-# 📦 Order System
-
-After a user places an order:
-
-* Order details are stored in the database
-* A confirmation message is displayed
-* The user can view the order in **Order History**
-* Admin can track and manage order status
-
----
-
-# 🤝 Contribution
-
-This project was developed for **learning and academic purposes**.
-Contributions and improvements can be made by extending the system with additional features.
-
----
-
-# 📚 Academic Note
-
-This project was created as a **study project to demonstrate Django-based e-commerce development**, including authentication, product management, shopping cart functionality, and AI-powered recommendations.
+# HAVENLYNE
+
+HAVENLYNE is a Django-based home décor e-commerce platform.  
+It lets users browse products, get AI-based décor suggestions from a room image, manage a cart, and place orders.
+
+## Features
+
+- User registration and login
+- Email verification
+- Profile management
+- Product browsing
+- Add to cart / remove from cart
+- Checkout and order history
+- AI room décor recommendations
+- Admin dashboard for product and order management
+
+## Gallery
+
+<table align="center">
+<tr>
+<td align="center"><b>Landing Page</b></td>
+<td align="center"><b>Home</b></td>
+</tr>
+
+<tr>
+<td><img src="https://github.com/user-attachments/assets/9feacc5f-7516-4e29-a9c8-81845d81d2ec" width="100%"></td>
+<td><img src="https://github.com/user-attachments/assets/b8583bcb-5ce8-4775-be50-d10e33d9f3e5" width="100%"></td>
+</tr>
+
+<tr>
+<td align="center"><b>Product Page</b></td>
+<td align="center"><b>AI Recommendation</b></td>
+</tr>
+
+<tr>
+<td><img src="https://github.com/user-attachments/assets/5e025309-bb36-4b75-98bf-39a6d4449d12" width="100%"></td>
+<td><img src="https://github.com/user-attachments/assets/dafe9f22-de27-4599-b1f7-d42ea72df439" width="100%"></td>
+</tr>
+
+<tr>
+<td align="center"><b>Product Showcase</b></td>
+<td align="center"><b>Cart</b></td>
+</tr>
+
+<tr>
+<td><img src="https://github.com/user-attachments/assets/5837de6b-f66d-452a-89d9-900a451dd99d" width="100%"></td>
+<td><img src="https://github.com/user-attachments/assets/dea716cb-907a-48f1-acbf-7e5c34373372" width="100%"></td>
+</tr>
+
+<tr>
+<td align="center"><b>Checkout</b></td>
+<td align="center"><b>Order Confirmation</b></td>
+</tr>
+
+<tr>
+<td><img src="https://github.com/user-attachments/assets/a70a4959-905a-42c5-8100-943ef6b1aeb4" width="100%"></td>
+<td><img src="https://github.com/user-attachments/assets/348427e7-948d-425a-b2b2-273e241c4cb9" width="100%"></td>
+</tr>
+
+</table>
+
+## Tech Stack
+
+- Python
+- Django
+- HTML
+- CSS
+- JavaScript
+- SQLite
+
+## Academic Note
+
+This project was created as a study project to demonstrate Django-based e-commerce development, including authentication, product management, shopping cart functionality, and AI-powered recommendations.
