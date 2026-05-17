@@ -54,7 +54,8 @@ It lets users browse products, get AI-based décor suggestions from a room image
 
 <tr>
 <td><img src="https://github.com/user-attachments/assets/a70a4959-905a-42c5-8100-943ef6b1aeb4" width="100%"></td>
-<td><img src="https://github.com/user-attachments/assets/348427e7-948d-425a-b2b2-273e241c4cb9" width="100%"></td>
+<td><img width="1735" height="1079" alt="Screenshot 2026-05-17 191508" src="https://github.com/user-attachments/assets/768d08b0-72b1-47e9-8d29-455f6c98cbaa" />
+</td>
 </tr>
 
 </table>
