@@ -67,5 +67,6 @@ The platform enables users to browse home d√©cor products, receive AI-powered d√
 
 ## Academic Note
 <p align="justify">
+  
 This project was created as a study project to demonstrate Django-based e-commerce development, including authentication, product management, shopping cart functionality, and AI-powered recommendations.
 </p>
