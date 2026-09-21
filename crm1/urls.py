@@ -15,59 +15,13 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 from django.contrib import admin
-from django.urls import path,include
+from django.urls import include, path
 from django.conf import settings
 from django.conf.urls.static import static
-from django.urls import path, include, reverse_lazy 
-from django.contrib.auth import views as auth_views
+
 urlpatterns = [
-     path('',include('havenlyne.urls')),
+    path('', include('havenlyne.urls')),
     path('admin/', admin.site.urls),
-    path('login/',include('havenlyne.urls')),
-    path('signup/',include('havenlyne.urls')),
-    path('home/',include('havenlyne.urls')),
-    
-    path('product/',include('havenlyne.urls')),
-    path('product1/',include('havenlyne.urls')),
-    path('product2/',include('havenlyne.urls')),
-    path('product3/',include('havenlyne.urls')),
-    path('product4/',include('havenlyne.urls')),
-    path('product5/',include('havenlyne.urls')),
-    path('product6/',include('havenlyne.urls')),
-    path('product7/',include('havenlyne.urls')),
-    path('product8/',include('havenlyne.urls')),
-    path('product9/',include('havenlyne.urls')),
-    path('checkout/',include('havenlyne.urls')),
-    path('product/<int:id>',include('havenlyne.urls')),
-    path('ai/',include('havenlyne.urls')),
-    path('about/',include('havenlyne.urls')),
-    path('logout/',include('havenlyne.urls')),
-
-       path('', include('havenlyne.urls')),
-
-    
-    path('reset_password/', 
-         auth_views.PasswordResetView.as_view(template_name="password_reset.html"), 
-         name="reset_password"),
-
-    path('reset_password_sent/', 
-         auth_views.PasswordResetDoneView.as_view(template_name="password_reset_sent.html"), 
-         name="password_reset_done"),
-
-    path('reset/<uidb64>/<token>/', 
-         auth_views.PasswordResetConfirmView.as_view(
-             template_name='password_reset_form.html',
-             success_url=reverse_lazy('index') 
-         ), 
-         name='password_reset_confirm'),
-         
-
-    path('reset_password_complete/', 
-         auth_views.PasswordResetCompleteView.as_view(template_name="password_reset_done.html"), 
-         name="password_reset_complete"),
-
-
-
 ]
 if settings.DEBUG:
     urlpatterns += static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)

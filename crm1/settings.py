@@ -11,7 +11,6 @@ https://docs.djangoproject.com/en/5.2/ref/settings/
 """
 
 import os
-import tempfile
 from pathlib import Path
 
 
@@ -107,17 +106,15 @@ WSGI_APPLICATION = 'crm1.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/5.2/ref/settings/#databases
 
-if DEBUG:
-    dev_db_dir = Path(tempfile.gettempdir()) / "havenlyne_dev"
-    dev_db_dir.mkdir(parents=True, exist_ok=True)
-    default_db_name = dev_db_dir / "db_fresh.sqlite3"
-else:
-    default_db_name = BASE_DIR / "db.sqlite3"
+default_db_name = BASE_DIR / "db.sqlite3"
 
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': default_db_name if DEBUG else Path(os.environ.get("HAVENLYNE_DB_PATH", default_db_name)),
+        # Use one explicit local database. The previous DEBUG-only temporary
+        # path could point runserver at an unmigrated database without Django's
+        # auth tables. Render may still override this with HAVENLYNE_DB_PATH.
+        'NAME': Path(os.environ.get("HAVENLYNE_DB_PATH", default_db_name)),
     }
 }
 

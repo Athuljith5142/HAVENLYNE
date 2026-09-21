@@ -282,16 +282,20 @@ def user_login(request):
         password = request.POST.get('password')
         user = authenticate(request, username=email, password=password)
         if user is not None:
-            if user.is_active:
-                login(request, user) 
-                messages.success(request, 'Login successful!')
-                return redirect('home_html')
-            else:
-                messages.warning(request, 'Account not verified. Please check your email for the verification link.')
-                return redirect('index_html')
+            # authenticate() returns only active users, so reaching this branch
+            # means Django has accepted the credentials and it is safe to create
+            # the server-side session.
+            login(request, user)
+            messages.success(request, 'Login successful!')
+            return redirect('home_html')
+
+        # Django deliberately rejects inactive users in authenticate(). Report
+        # that case separately without ever creating an authenticated session.
+        if User.objects.filter(username=email, is_active=False).exists():
+            messages.warning(request, 'Account not verified. Please check your email for the verification link.')
         else:
             messages.error(request, 'Invalid email or password.')
-            return redirect('index_html')
+        return redirect('index_html')
     return redirect('index_html')
 
 def signup(request):
