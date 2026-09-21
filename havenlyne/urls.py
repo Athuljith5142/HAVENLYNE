@@ -78,5 +78,7 @@ if settings.DEBUG:
     urlpatterns += static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)
 
 
-if settings.DEBUG:
-    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+# WhiteNoise serves collectstatic output under /static/. Product and profile
+# uploads live under /media/, so they need their own route on Render as well.
+# The repository's current product media is deployed with the application.
+urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
